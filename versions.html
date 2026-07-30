@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>TorqAI — Concept Versions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#000;--panel:#0b0b0d;--line:#20211f;--line2:#33342f;--fg:#F4F4F2;--mut:#8b8c88;--dim:#5a5b57;--acc:#4CA8FF;
+    --disp:'Space Grotesk',sans-serif;--body:'IBM Plex Sans',sans-serif;--mono:'IBM Plex Mono',monospace;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:var(--body);background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;min-height:100vh;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 40px;}
+  header{border-bottom:1px solid var(--line);}
+  .top{display:flex;align-items:center;justify-content:space-between;height:74px;}
+  .brand img{height:26px;filter:grayscale(1) brightness(2);}
+  .top .lk{font-family:var(--mono);font-size:12px;letter-spacing:1px;color:var(--mut);}
+  .top .lk:hover{color:var(--fg);}
+
+  .hero{padding:90px 0 44px;}
+  .hero .k{font-family:var(--mono);font-size:12px;letter-spacing:3px;color:var(--acc);text-transform:uppercase;margin-bottom:20px;}
+  .hero h1{font-family:var(--disp);font-weight:600;font-size:clamp(38px,5.5vw,68px);letter-spacing:-2px;line-height:1;}
+  .hero p{margin-top:20px;max-width:60ch;color:var(--mut);font-size:18px;line-height:1.6;}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding-bottom:100px;}
+  .vcard{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);display:flex;flex-direction:column;transition:.25s;position:relative;}
+  .vcard:hover{transform:translateY(-5px);border-color:var(--line2);box-shadow:0 24px 60px rgba(0,0,0,.6);}
+  .thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:#000;border-bottom:1px solid var(--line);}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s;}
+  .vcard:hover .thumb img{transform:scale(1.05);}
+  .thumb.tint img{filter:sepia(1) saturate(5) hue-rotate(176deg) brightness(1.05) contrast(1.05);}
+  .thumb .chip{position:absolute;top:14px;left:14px;font-family:var(--mono);font-size:11px;letter-spacing:1.5px;color:var(--fg);background:rgba(0,0,0,.6);border:1px solid var(--line2);backdrop-filter:blur(6px);padding:5px 10px;border-radius:6px;}
+  .body{padding:24px 24px 26px;flex:1;display:flex;flex-direction:column;}
+  .body h3{font-family:var(--disp);font-weight:500;font-size:24px;letter-spacing:-.4px;margin-bottom:9px;}
+  .body p{color:var(--mut);font-size:14.5px;line-height:1.55;margin-bottom:20px;}
+  .open{margin-top:auto;font-family:var(--mono);font-size:13px;letter-spacing:.5px;color:var(--acc);display:inline-flex;align-items:center;gap:8px;}
+  .vcard:hover .open{gap:12px;}
+
+  footer{border-top:1px solid var(--line);padding:34px 0;font-family:var(--mono);font-size:12px;color:var(--mut);letter-spacing:.5px;}
+  @media(max-width:900px){.grid{grid-template-columns:1fr;} .wrap{padding:0 24px;}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="brand" href="index.html"><img src="torqxsendero-secondary-white.png" alt="Torq"></a>
+  <a class="lk" href="index.html">← Torq homepage</a>
+</div></header>
+
+<section class="wrap hero">
+  <div class="k">Concept Gallery · Internal</div>
+  <h1>TorqAI — three directions.</h1>
+  <p>Three takes on the TorqAI experience. Same core idea — an intelligence layer that comes alive as you scroll — rendered three different ways. Open each and compare.</p>
+</section>
+
+<section class="wrap grid">
+  <a class="vcard" href="torqai.html">
+    <div class="thumb"><img src="brain-poster.jpg" alt="Neural Scan"><span class="chip">V1</span></div>
+    <div class="body">
+      <h3>Neural Scan</h3>
+      <p>The original. A monochrome wireframe brain that wires up and expands as you scroll, with scan-HUD, boot-up, decode text, and live telemetry.</p>
+      <span class="open">Open V1 →</span>
+    </div>
+  </a>
+  <a class="vcard" href="torqai-electric.html">
+    <div class="thumb tint"><img src="brain-poster.jpg" alt="Electric"><span class="chip">V2</span></div>
+    <div class="body">
+      <h3>Electric</h3>
+      <p>Same experience, charged with Torq's electric blue. The brain and HUD glow in blue/cyan instead of white — more branded and vivid.</p>
+      <span class="open">Open V2 →</span>
+    </div>
+  </a>
+  <a class="vcard" href="torqai-datacore.html">
+    <div class="thumb"><img src="datacore-poster.jpg" alt="Data Core"><span class="chip">V3</span></div>
+    <div class="body">
+      <h3>Data Core</h3>
+      <p>A different intelligence: a glowing neural sphere with a luminous core instead of an anatomical brain. Abstract, dense, and hypnotic.</p>
+      <span class="open">Open V3 →</span>
+    </div>
+  </a>
+</section>
+
+<footer><div class="wrap">TORQAI · CONCEPT VERSIONS · INTERNAL PREVIEW — NOT FOR DISTRIBUTION</div></footer>
+</body>
+</html>
