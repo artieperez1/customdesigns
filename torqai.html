@@ -3,14 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
 <title>TorqAI — The Intelligence Layer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#050506; --panel:#0c0c0e; --line:#20211f; --line2:#33342f;
+    --bg:#000000; --panel:#0c0c0e; --line:#20211f; --line2:#33342f;
     --fg:#F4F4F2; --mut:#8b8c88; --dim:#5a5b57;
     --disp:'Space Grotesk',sans-serif; --body:'IBM Plex Sans',sans-serif; --mono:'IBM Plex Mono',monospace;
   }
@@ -21,7 +20,7 @@
   ::selection{background:var(--fg);color:var(--bg);}
   .mono{font-family:var(--mono);}
 
-  header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(5,5,6,.55);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
+  header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(0,0,0,.55);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
   .nav{display:flex;align-items:center;justify-content:space-between;height:72px;max-width:1280px;margin:0 auto;padding:0 40px;}
   .brand img{height:28px;width:auto;filter:grayscale(1) brightness(2);}
   .menu{display:flex;align-items:center;gap:30px;font-size:15px;color:#c7c7c4;}
@@ -37,7 +36,7 @@
   .stage{position:relative;height:520vh;}
   .sticky{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--bg);}
   #brainvid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;transform-origin:center 46%;will-change:transform,opacity;opacity:0;}
-  .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(90% 90% at 50% 46%, transparent 66%, rgba(5,5,6,.35) 88%, var(--bg) 100%);}
+  .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(90% 90% at 50% 46%, transparent 66%, rgba(0,0,0,.35) 88%, var(--bg) 100%);}
   .scan{position:absolute;inset:0;pointer-events:none;opacity:.22;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);mix-blend-mode:overlay;}
 
   .hud{position:absolute;inset:0;pointer-events:none;z-index:5;}
@@ -97,13 +96,43 @@
   @media(max-width:820px){ .menu,.navcta{display:none;} .burger{display:flex;} .rail,.hud .br{display:none;} .wrap,.nav{padding:0 24px;} }
   @media(prefers-reduced-motion:reduce){ .scrollhint .ln{animation:none;} }
 
-  .mnav{position:fixed;inset:0;z-index:60;background:rgba(5,5,6,.98);display:none;flex-direction:column;padding:90px 32px;gap:8px;}
+  .mnav{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.98);display:none;flex-direction:column;padding:90px 32px;gap:8px;}
   .mnav.open{display:flex;}
   .mnav a{font-family:var(--disp);font-size:28px;padding:14px 0;border-bottom:1px solid var(--line);}
   .mnav .x{position:absolute;top:26px;right:28px;font-size:30px;background:none;border:0;color:var(--fg);cursor:pointer;}
+
+  /* boot sequence */
+  .boot{position:fixed;inset:0;z-index:200;background:#000;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 max(8vw,32px);gap:9px;transition:opacity .6s ease;}
+  .boot.done{opacity:0;pointer-events:none;}
+  .boot .bl{display:flex;justify-content:space-between;align-items:center;gap:30px;width:min(520px,84vw);font-family:var(--mono);font-size:13px;letter-spacing:1px;color:var(--mut);opacity:0;transform:translateY(4px);transition:opacity .25s,transform .25s;}
+  .boot .bl.show{opacity:1;transform:none;}
+  .boot .bl b{color:var(--fg);}
+  .boot .bl .ok{color:var(--fg);}
+  .boot .prog{margin-top:20px;height:1px;width:min(520px,84vw);background:var(--line);position:relative;}
+  .boot .prog i{position:absolute;left:0;top:0;height:1px;background:var(--fg);width:0;transition:width .18s ease;}
+
+  /* live telemetry */
+  .telemetry{position:absolute;left:40px;top:132px;z-index:5;font-family:var(--mono);font-size:11px;letter-spacing:.5px;color:var(--mut);pointer-events:none;}
+  .telemetry .hd{color:var(--fg);letter-spacing:2px;margin-bottom:9px;display:flex;align-items:center;gap:8px;font-size:10px;}
+  .telemetry .hd .dot{width:6px;height:6px;border-radius:50%;background:var(--fg);box-shadow:0 0 8px var(--fg);animation:tpulse 1.6s infinite;}
+  @keyframes tpulse{0%,100%{opacity:1}50%{opacity:.3}}
+  .telemetry .row{display:flex;justify-content:space-between;gap:26px;width:206px;line-height:1.95;}
+  .telemetry .row .g{color:var(--dim);}
+  .telemetry .row b{color:var(--fg);font-weight:500;}
+  @media(max-width:820px){.telemetry{display:none;}}
 </style>
 </head>
 <body>
+
+<div class="boot" id="boot">
+  <div class="bl"><span>TORQ<b>AI</b> · NEURAL CORE</span></div>
+  <div class="bl"><span>&gt; initializing neural core</span><span class="ok">OK</span></div>
+  <div class="bl"><span>&gt; loading model weights</span><span class="ok">OK</span></div>
+  <div class="bl"><span>&gt; mounting synaptic mesh</span><span class="ok">OK</span></div>
+  <div class="bl"><span>&gt; calibrating inference engine</span><span class="ok">OK</span></div>
+  <div class="bl"><span>&gt; system online</span><span class="ok">READY</span></div>
+  <div class="prog"><i></i></div>
+</div>
 
 <header>
   <div class="nav">
@@ -139,6 +168,14 @@
       <span class="br tl"></span><span class="br tr"></span><span class="br bl"></span><span class="br brr"></span>
       <div class="rail"><div class="fill" id="rfill"></div><div class="pct" id="rpct">SYS 00%</div></div>
       <div class="tag">TORQ<b>AI</b> · NEURAL CORE <b id="nc">v1.0</b></div>
+      <div class="telemetry" id="tel">
+        <div class="hd"><span class="dot"></span>NEURAL CORE · LIVE</div>
+        <div class="row"><span class="g">tokens/s</span><b id="t-tok">—</b></div>
+        <div class="row"><span class="g">layer</span><b id="t-lay">— / 96</b></div>
+        <div class="row"><span class="g">inference</span><b id="t-inf">— ms</b></div>
+        <div class="row"><span class="g">confidence</span><b id="t-cf">—</b></div>
+        <div class="row"><span class="g">throughput</span><b id="t-thr">—</b></div>
+      </div>
     </div>
 
     <div class="ov">
@@ -205,6 +242,47 @@
   const rfill=document.getElementById('rfill'),rpct=document.getElementById('rpct'),hint=document.getElementById('hint'),nc=document.getElementById('nc');
   const panels=[...document.querySelectorAll('.panel')].map(el=>({el,s:parseFloat(el.dataset.s),e:parseFloat(el.dataset.e)}));
   const clamp=(v,a,b)=>Math.min(Math.max(v,a),b);
+  panels[0].dec=true;  // hero decodes on boot-complete, not via scroll
+
+  // ---- text decode (scramble → resolve) ----
+  const GLYPH="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#*<>/_";
+  function scramble(el){
+    if(el.dataset.txt===undefined) el.dataset.txt=el.innerHTML;
+    const raw=el.dataset.txt, lines=raw.split(/<br\s*\/?>/i);
+    const total=lines.reduce((n,l)=>n+l.length,0), dur=Math.max(520,total*20), start=performance.now();
+    (function step(t){
+      const prog=Math.min((t-start)/dur,1), rev=Math.floor(prog*total); let idx=0;
+      el.innerHTML=lines.map(line=>{let s='';for(let i=0;i<line.length;i++){const ch=line[i];if(ch===' '){s+=' ';idx++;continue;}s+= idx<rev?ch:GLYPH[(Math.random()*GLYPH.length)|0];idx++;}return s;}).join('<br>');
+      if(prog<1) requestAnimationFrame(step); else el.innerHTML=raw;
+    })(start);
+  }
+
+  // ---- live telemetry ----
+  const T={tok:document.getElementById('t-tok'),lay:document.getElementById('t-lay'),inf:document.getElementById('t-inf'),cf:document.getElementById('t-cf'),thr:document.getElementById('t-thr')};
+  let _lay=1;
+  if(T.tok) setInterval(()=>{
+    _lay = _lay>=96 ? 1 : _lay+(1+(Math.random()*2|0));
+    T.tok.textContent=(7300+Math.round(Math.random()*2500)).toLocaleString();
+    T.lay.textContent=String(_lay).padStart(2,'0')+' / 96';
+    T.inf.textContent=(8+Math.random()*8).toFixed(0)+' ms';
+    T.cf.textContent=(0.941+Math.random()*0.057).toFixed(3);
+    T.thr.textContent=(2.1+Math.random()*1.9).toFixed(2)+' GB/s';
+  },200);
+
+  // ---- boot sequence ----
+  const boot=document.getElementById('boot');
+  const reduceB=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let booted=false;
+  function afterBoot(){ if(booted)return; booted=true; const h=panels[0].el.querySelector('h1'); if(h) scramble(h); }
+  function endBoot(){ if(!boot)return; boot.classList.add('done'); afterBoot(); setTimeout(()=>boot.remove(),700); }
+  if(boot && !reduceB){
+    const bl=[...boot.querySelectorAll('.bl')], pr=boot.querySelector('.prog i'); let bi=0;
+    (function nextLine(){
+      if(bi<bl.length){ bl[bi].classList.add('show'); if(pr) pr.style.width=Math.round((bi+1)/bl.length*100)+'%'; bi++; setTimeout(nextLine,240); }
+      else setTimeout(endBoot,440);
+    })();
+    boot.addEventListener('click',endBoot);
+  } else { if(boot) boot.remove(); afterBoot(); }
 
   let targetP=0,p=0,lockP=false;
   function measure(){ if(lockP)return; const total=stage.offsetHeight-innerHeight; const y=Math.min(Math.max(-stage.getBoundingClientRect().top,0),total); targetP=total>0?y/total:0; }
@@ -231,6 +309,7 @@
       if(pn.s===0 && P0<(pn.s+pn.e)/2) a=1;
       else if(P0>=pn.s && P0<=pn.e){ const mid=(pn.s+pn.e)/2,half=(pn.e-pn.s)/2; a=clamp((1-Math.abs(P0-mid)/half)*1.9,0,1); }
       pn.el.style.opacity=a.toFixed(3); pn.el.style.transform='translateY('+((1-a)*16).toFixed(1)+'px)';
+      if(a>0.55 && !pn.dec && booted){ pn.dec=true; const h=pn.el.querySelector('h1,h2'); if(h) scramble(h); }
     }
     requestAnimationFrame(frame);
   }
