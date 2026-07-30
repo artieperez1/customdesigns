@@ -26,7 +26,7 @@
   .hero h1{font-family:var(--disp);font-weight:600;font-size:clamp(38px,5.5vw,68px);letter-spacing:-2px;line-height:1;}
   .hero p{margin-top:20px;max-width:60ch;color:var(--mut);font-size:18px;line-height:1.6;}
 
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding-bottom:100px;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:22px;padding-bottom:100px;}
   .vcard{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);display:flex;flex-direction:column;transition:.25s;position:relative;}
   .vcard:hover{transform:translateY(-5px);border-color:var(--line2);box-shadow:0 24px 60px rgba(0,0,0,.6);}
   .thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:#000;border-bottom:1px solid var(--line);}
@@ -52,8 +52,8 @@
 
 <section class="wrap hero">
   <div class="k">Concept Gallery · Internal</div>
-  <h1>TorqAI — three directions.</h1>
-  <p>Three takes on the TorqAI experience. Same core idea — an intelligence layer that comes alive as you scroll — rendered three different ways. Open each and compare.</p>
+  <h1>TorqAI — four directions.</h1>
+  <p>Four takes on the TorqAI experience. Same core idea — an intelligence layer that comes alive as you scroll — rendered different ways. Open each and compare.</p>
 </section>
 
 <section class="wrap grid">
@@ -79,6 +79,14 @@
       <h3>Data Core</h3>
       <p>A different intelligence: a glowing neural sphere with a luminous core instead of an anatomical brain. Abstract, dense, and hypnotic.</p>
       <span class="open">Open V3 →</span>
+    </div>
+  </a>
+  <a class="vcard" href="torqai-ignition.html">
+    <div class="thumb"><img src="ai-epic-poster.jpg" alt="Ignition"><span class="chip">V4</span></div>
+    <div class="body">
+      <h3>Ignition</h3>
+      <p>A cinematic full-screen intro with sound — data-tunnel, ignition, a brain awakening — that fires up, then drops you into the electric experience.</p>
+      <span class="open">Open V4 →</span>
     </div>
   </a>
 </section>
