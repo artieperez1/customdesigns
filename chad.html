@@ -23,13 +23,11 @@
   a{color:inherit;text-decoration:none;}
   ::selection{background:var(--acc);color:#001227;}
 
-  /* fixed particle canvas behind everything */
   #stage{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block;}
   .vignette{position:fixed;inset:0;z-index:1;pointer-events:none;
-    background:radial-gradient(120% 90% at 50% 30%,transparent 40%,rgba(5,6,8,.55) 78%,var(--bg) 100%);}
+    background:radial-gradient(120% 90% at 50% 32%,transparent 42%,rgba(5,6,8,.5) 80%,var(--bg) 100%);}
   .content{position:relative;z-index:2;}
 
-  /* nav */
   nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
     padding:22px 40px;mix-blend-mode:difference;}
   nav .wm{font-family:var(--mono);font-size:13px;letter-spacing:2px;color:#fff;}
@@ -38,27 +36,20 @@
   nav .links a:hover{opacity:1;}
   @media(max-width:640px){nav{padding:18px 22px;} nav .links{display:none;}}
 
-  /* hero */
-  .hero{height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 40px 8vh;position:relative;}
-  .hero .ey{font-family:var(--mono);font-size:12px;letter-spacing:4px;color:var(--acc2);text-transform:uppercase;
-    margin-bottom:18px;opacity:0;transform:translateY(14px);}
-  .hero h1{font-family:var(--disp);font-weight:600;font-size:clamp(52px,11vw,150px);line-height:.92;letter-spacing:-3px;
-    opacity:0;transform:translateY(22px);}
-  .hero .sub{margin-top:20px;max-width:34ch;font-size:clamp(16px,2vw,20px);line-height:1.5;color:var(--mut);
-    opacity:0;transform:translateY(16px);}
+  .hero{height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 40px 8vh;position:relative;pointer-events:none;}
+  .hero .ey{font-family:var(--mono);font-size:12px;letter-spacing:4px;color:var(--acc2);text-transform:uppercase;margin-bottom:18px;opacity:0;transform:translateY(14px);}
+  .hero h1{font-family:var(--disp);font-weight:600;font-size:clamp(52px,11vw,150px);line-height:.92;letter-spacing:-3px;opacity:0;transform:translateY(22px);text-shadow:0 8px 60px rgba(5,6,8,.7);}
+  .hero .sub{margin-top:20px;max-width:34ch;font-size:clamp(16px,2vw,20px);line-height:1.5;color:var(--mut);opacity:0;transform:translateY(16px);}
   .hero.in .ey{animation:rise .9s .2s cubic-bezier(.2,.7,.2,1) forwards;}
   .hero.in h1{animation:rise 1s .35s cubic-bezier(.2,.7,.2,1) forwards;}
   .hero.in .sub{animation:rise 1s .55s cubic-bezier(.2,.7,.2,1) forwards;}
   @keyframes rise{to{opacity:1;transform:none;}}
-  .scrollcue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-family:var(--mono);
-    font-size:11px;letter-spacing:2px;color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:8px;}
+  .scrollcue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:8px;}
   .scrollcue .bar{width:1px;height:34px;background:linear-gradient(var(--acc),transparent);animation:pulse 1.8s infinite;}
   @keyframes pulse{0%,100%{opacity:.3;} 50%{opacity:1;}}
 
-  /* generic section shell */
   .sec{padding:15vh 40px;max-width:1180px;margin:0 auto;}
-  .tag{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--acc);text-transform:uppercase;
-    display:inline-flex;align-items:center;gap:10px;margin-bottom:26px;}
+  .tag{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--acc);text-transform:uppercase;display:inline-flex;align-items:center;gap:10px;margin-bottom:26px;}
   .tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--glow);}
   .reveal{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);}
   .reveal.vis{opacity:1;transform:none;}
@@ -67,7 +58,6 @@
   .lead h2 .hl{color:var(--acc);}
   .lead p{margin-top:28px;max-width:60ch;font-size:clamp(16px,1.6vw,19px);line-height:1.7;color:var(--mut);}
 
-  /* beliefs */
   .beliefs{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:10vh;}
   .belief{background:var(--panel);padding:38px 32px 42px;min-height:230px;display:flex;flex-direction:column;transition:background .3s;}
   .belief:hover{background:#0e1319;}
@@ -77,23 +67,19 @@
   .belief p{font-size:15px;line-height:1.6;color:var(--mut);}
   @media(max-width:820px){.beliefs{grid-template-columns:1fr;}}
 
-  /* industries marquee */
   .indwrap{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:44px 0;margin:12vh 0;overflow:hidden;}
   .marq{display:flex;gap:56px;white-space:nowrap;animation:scrollx 26s linear infinite;width:max-content;}
-  .marq span{font-family:var(--disp);font-weight:600;font-size:clamp(26px,4vw,46px);letter-spacing:-1px;color:transparent;
-    -webkit-text-stroke:1px var(--line2);display:inline-flex;align-items:center;gap:56px;}
+  .marq span{font-family:var(--disp);font-weight:600;font-size:clamp(26px,4vw,46px);letter-spacing:-1px;color:transparent;-webkit-text-stroke:1px var(--line2);display:inline-flex;align-items:center;gap:56px;}
   .marq span::after{content:"◆";-webkit-text-stroke:0;color:var(--acc);font-size:14px;}
   .marq span.on{color:var(--fg);-webkit-text-stroke:0;}
   @keyframes scrollx{to{transform:translateX(-50%);}}
 
-  /* stats */
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:10vh;}
   .stat .big{font-family:var(--disp);font-weight:600;font-size:clamp(34px,4.4vw,56px);letter-spacing:-1.5px;color:var(--fg);}
   .stat .big .u{color:var(--acc);}
   .stat .lb{font-family:var(--mono);font-size:12px;letter-spacing:1px;color:var(--mut);margin-top:8px;line-height:1.4;}
   @media(max-width:820px){.stats{grid-template-columns:1fr 1fr;gap:36px 24px;}}
 
-  /* torq callout */
   .torq{position:relative;z-index:2;background:linear-gradient(180deg,#0a0f16,#070a0e);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
   .torq .in{max-width:1180px;margin:0 auto;padding:16vh 40px;}
   .torq h2{font-family:var(--disp);font-weight:500;font-size:clamp(30px,5vw,64px);letter-spacing:-1.5px;line-height:1.04;max-width:16ch;}
@@ -104,7 +90,6 @@
   .btn.solid{background:var(--acc);color:#001227;border-color:var(--acc);font-weight:500;}
   .btn.solid:hover{filter:brightness(1.12);color:#001227;}
 
-  /* contact */
   .contact{max-width:1180px;margin:0 auto;padding:18vh 40px;text-align:center;}
   .contact .tag{justify-content:center;}
   .contact h2{font-family:var(--disp);font-weight:600;font-size:clamp(40px,8vw,110px);letter-spacing:-3px;line-height:.95;}
@@ -112,12 +97,9 @@
   .contact .em:hover{border-color:var(--acc);}
 
   footer{position:relative;z-index:2;border-top:1px solid var(--line);padding:40px;background:var(--bg);}
-  footer .in{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;
-    font-family:var(--mono);font-size:12px;letter-spacing:.5px;color:var(--dim);}
+  footer .in{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-family:var(--mono);font-size:12px;letter-spacing:.5px;color:var(--dim);}
   footer a:hover{color:var(--fg);}
-
-  .note{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:0 40px 60px;}
-  @media(max-width:640px){.sec,.torq .in,.contact,.note{padding-left:22px;padding-right:22px;}}
+  @media(max-width:640px){.sec,.torq .in,.contact{padding-left:22px;padding-right:22px;}}
 </style>
 </head>
 <body>
@@ -126,11 +108,7 @@
 
 <nav>
   <a class="wm" href="index.html">TORQ</a>
-  <div class="links">
-    <a href="#operator">VISION</a>
-    <a href="#torq">TORQ</a>
-    <a href="#contact">CONTACT</a>
-  </div>
+  <div class="links"><a href="#operator">VISION</a><a href="#torq">TORQ</a><a href="#contact">CONTACT</a></div>
 </nav>
 
 <div class="content">
@@ -147,7 +125,6 @@
       <h2>AI isn't the future. It's the <span class="hl">operating system</span> of the businesses that win.</h2>
       <p>As founder and CEO of Torq, Chad Staiger builds applied intelligence into the companies that move the world — turning scattered data, siloed teams, and slow decisions into one system that ships faster and thinks sharper. Not AI as a demo. AI as infrastructure.</p>
     </div>
-
     <div class="beliefs reveal">
       <div class="belief"><div class="n">Principle</div><h3>Applied over abstract.</h3><p>Intelligence only matters when it's wired into how the work actually happens — on the floor, in the field, at the decision.</p></div>
       <div class="belief"><div class="n">Principle</div><h3>Systems, not features.</h3><p>Connect the data, the teams, and the decisions into one loop. The intelligence follows — and it compounds.</p></div>
@@ -156,7 +133,7 @@
   </section>
 
   <div class="indwrap reveal">
-    <div class="marq" id="marq">
+    <div class="marq">
       <span class="on">AUTOMOTIVE</span><span>AEROSPACE</span><span class="on">HEALTHCARE</span><span>AIRLINES</span><span class="on">FINANCIAL SERVICES</span><span>ENERGY</span>
       <span class="on">AUTOMOTIVE</span><span>AEROSPACE</span><span class="on">HEALTHCARE</span><span>AIRLINES</span><span class="on">FINANCIAL SERVICES</span><span>ENERGY</span>
     </div>
@@ -201,137 +178,171 @@
   </div>
 </footer>
 
-<script>
-(() => {
-  const cv = document.getElementById('stage');
-  const ctx = cv.getContext('2d', { alpha: true });
-  let W, H, DPR;
-  function size(){ DPR = Math.min(devicePixelRatio||1, 2); W = cv.width = innerWidth*DPR; H = cv.height = innerHeight*DPR;
-    cv.style.width = innerWidth+'px'; cv.style.height = innerHeight+'px'; }
-  size();
+<script type="importmap">
+{ "imports": { "three": "./three.module.js" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
 
-  const ACC = [140,212,255];
-  let particles = [], edges = [], built = false, appear = 0, prog = 0, targetAppear = 0;
+const canvas = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({ canvas, alpha:true, antialias:true });
+renderer.setClearColor(0x000000, 0);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(42, innerWidth/innerHeight, 0.1, 100);
+camera.position.set(0, 0, 3.5);
 
-  const img = new Image();
-  img.crossOrigin = 'anonymous';
-  img.src = 'chad-hero.jpg';
-  img.onload = build;
-  if (img.complete) build();
+const group = new THREE.Group();
+scene.add(group);
 
-  function build(){
-    if (built) return; built = true;
-    // sample the portrait at low res
-    const sw = 150, sh = Math.round(sw * img.height/img.width);
-    const o = document.createElement('canvas'); o.width=sw; o.height=sh;
-    const octx = o.getContext('2d'); octx.drawImage(img,0,0,sw,sh);
-    const data = octx.getImageData(0,0,sw,sh).data;
-    const cand = [];
-    for (let y=0;y<sh;y++){
-      for (let x=0;x<sw;x++){
-        const i=(y*sw+x)*4;
-        const b=(data[i]+data[i+1]+data[i+2])/3/255;
-        // radial falloff centred on the face so the background drops away
-        const dx=(x/sw-0.5), dy=(y/sh-0.42);
-        const fall=Math.max(0,1-(dx*dx*3.1+dy*dy*2.2));
-        const w=b*fall;
-        if (w>0.34) cand.push({x,y,w,b, r:data[i],g:data[i+1],bl:data[i+2]});
-      }
+let PR = Math.min(devicePixelRatio||1, 2);
+function resize(){ PR=Math.min(devicePixelRatio||1,2); renderer.setPixelRatio(PR); renderer.setSize(innerWidth,innerHeight);
+  camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); }
+resize();
+
+const uniforms = { uProgress:{value:0}, uTime:{value:0}, uSize:{value:1}, uPR:{value:PR} };
+
+// ---- build the 3D point cloud from the portrait ----
+const img = new Image();
+img.onload = build; img.src = 'chad-hero.jpg'; if (img.complete && img.naturalWidth) build();
+
+function build(){
+  const sw=170, sh=Math.round(sw*img.height/img.width);
+  const o=document.createElement('canvas'); o.width=sw; o.height=sh;
+  const oc=o.getContext('2d'); oc.drawImage(img,0,0,sw,sh);
+  const d=oc.getImageData(0,0,sw,sh).data;
+
+  const pos=[], col=[], scat=[], siz=[];
+  const pts=[]; // keep for wiring
+  const S=2.9, ASPECT=sw/sh;
+  const acc=new THREE.Color(0x4CA8FF), acc2=new THREE.Color(0xBFE6FF);
+  for(let y=0;y<sh;y++){
+    for(let x=0;x<sw;x++){
+      const i=(y*sw+x)*4;
+      const b=(d[i]+d[i+1]+d[i+2])/3/255;
+      const nx=(x/sw-0.5), ny=(y/sh-0.44);
+      const fall=Math.max(0,1-(nx*nx*3.0+ny*ny*2.1));
+      if (b*fall<0.33) continue;
+      // 3D position: elliptical bulge gives the head real volume
+      const px=nx*S*ASPECT;
+      const py=-ny*S;
+      const r2=(nx/0.34)**2+(ny/0.44)**2;
+      const bulge=Math.sqrt(Math.max(0,1-r2));
+      const pz=bulge*1.05 + b*0.12 - 0.15;
+      pos.push(px,py,pz);
+      // colour: brighter → whiter blue
+      const c=acc.clone().lerp(acc2, Math.min(1,b*1.15));
+      col.push(c.r,c.g,c.b);
+      // scatter direction (outward in 3D + jitter)
+      const jl=1.6+Math.random()*2.4;
+      const sxv=px*0.6+(Math.random()-0.5)*2.2;
+      const syv=py*0.6+(Math.random()-0.5)*2.2;
+      const szv=(pz+0.3)*1.2+(Math.random()-0.5)*2.4;
+      const len=Math.hypot(sxv,syv,szv)||1;
+      scat.push(sxv/len*jl, syv/len*jl, szv/len*jl);
+      siz.push((0.5+b*1.7));
+      pts.push({px,py,pz, si:pts.length});
     }
-    // cap count for perf
-    const CAP=2200;
-    cand.sort(()=>Math.random()-0.5);
-    const chosen = cand.slice(0,CAP);
-    // map to display box
-    layout(chosen, sw, sh);
-    // precompute nearest-neighbour edges via a coarse grid
-    buildEdges();
-    // intro: appear in
-    targetAppear = 1;
-    requestAnimationFrame(loop);
   }
 
-  let SB;
-  function layout(chosen, sw, sh){
-    const vw=innerWidth, vh=innerHeight;
-    const boxH=Math.min(vh*0.92, vw*1.05), boxW=boxH*(sw/sh);
-    const ox=(vw-boxW)/2, oy=(vh-boxH)/2 - vh*0.02;
-    SB={ox,oy,boxW,boxH,sw,sh};
-    particles = chosen.map(c=>{
-      const hx=(ox + c.x/sw*boxW)*DPR;
-      const hy=(oy + c.y/sh*boxH)*DPR;
-      const ang=Math.random()*Math.PI*2, rad=(0.5+Math.random()*0.9)*Math.max(W,H);
-      return { hx, hy,
-        sx:W/2+Math.cos(ang)*rad, sy:H/2+Math.sin(ang)*rad,
-        x:0,y:0, w:c.w, b:c.b,
-        ph:Math.random()*Math.PI*2, amp:(0.6+Math.random()*1.6)*DPR };
-    });
-  }
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos,3));
+  g.setAttribute('aColor', new THREE.Float32BufferAttribute(col,3));
+  g.setAttribute('aScatter', new THREE.Float32BufferAttribute(scat,3));
+  g.setAttribute('aSize', new THREE.Float32BufferAttribute(siz,1));
 
-  function buildEdges(){
-    edges=[];
-    const cell=18*DPR, grid=new Map();
-    const key=(cx,cy)=>cx+','+cy;
-    particles.forEach((p,idx)=>{ const cx=Math.floor(p.hx/cell), cy=Math.floor(p.hy/cell);
-      const k=key(cx,cy); if(!grid.has(k)) grid.set(k,[]); grid.get(k).push(idx); });
-    particles.forEach((p,idx)=>{
-      const cx=Math.floor(p.hx/cell), cy=Math.floor(p.hy/cell);
-      let near=[];
-      for(let gx=-1;gx<=1;gx++)for(let gy=-1;gy<=1;gy++){ const arr=grid.get(key(cx+gx,cy+gy)); if(arr) near.push(...arr); }
-      near = near.filter(j=>j>idx).map(j=>({j,d:(p.hx-particles[j].hx)**2+(p.hy-particles[j].hy)**2}))
-                 .sort((a,b)=>a.d-b.d).slice(0,2);
-      near.forEach(n=>{ if(n.d < (26*DPR)**2) edges.push([idx,n.j]); });
-    });
-  }
+  const pmat=new THREE.ShaderMaterial({
+    uniforms, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending,
+    vertexShader:`
+      uniform float uProgress; uniform float uTime; uniform float uSize; uniform float uPR;
+      attribute vec3 aColor; attribute vec3 aScatter; attribute float aSize;
+      varying vec3 vC; varying float vF;
+      void main(){
+        vC=aColor;
+        vec3 p=position + aScatter*uProgress;
+        p += 0.03*vec3(sin(uTime*0.6+position.y*3.0), cos(uTime*0.5+position.x*3.0), sin(uTime*0.4+position.z*3.0))*(1.0-uProgress);
+        vec4 mv=modelViewMatrix*vec4(p,1.0);
+        gl_Position=projectionMatrix*mv;
+        gl_PointSize=aSize*uSize*uPR*(1.0/-mv.z)*2.4;
+        vF=1.0-uProgress;
+      }`,
+    fragmentShader:`
+      varying vec3 vC; varying float vF;
+      void main(){
+        vec2 c=gl_PointCoord-0.5; float dd=length(c);
+        if(dd>0.5) discard;
+        float a=smoothstep(0.5,0.0,dd);
+        gl_FragColor=vec4(vC, a*(0.30+0.70*vF));
+      }`
+  });
+  group.add(new THREE.Points(g,pmat));
 
-  // scroll progress over first ~90vh: 0 formed -> 1 scattered
-  function onScroll(){ prog = Math.min(1, Math.max(0, scrollY/(innerHeight*0.9))); }
-  addEventListener('scroll', onScroll, {passive:true}); onScroll();
-
-  let t=0;
-  function loop(){
-    t+=0.016;
-    appear += (targetAppear-appear)*0.045;
-    ctx.clearRect(0,0,W,H);
-    const scatter = Math.max(prog, 1-appear); // intro assembles, scroll scatters
-    const ease = scatter<0.5 ? 2*scatter*scatter : 1-Math.pow(-2*scatter+2,2)/2;
-    const lineA = Math.max(0, (1-scatter*1.6)) * appear;
-
-    for (const p of particles){
-      const idle = (1-scatter);
-      p.x = p.hx + (p.sx-p.hx)*ease + Math.sin(t*0.9+p.ph)*p.amp*idle;
-      p.y = p.hy + (p.sy-p.hy)*ease + Math.cos(t*0.8+p.ph)*p.amp*idle;
+  // ---- wires: connect nearby points in 3D ----
+  const cell=0.12, grid=new Map(), key=(a,b,c)=>a+'|'+b+'|'+c;
+  pts.forEach((p,idx)=>{ const k=key(Math.floor(p.px/cell),Math.floor(p.py/cell),Math.floor(p.pz/cell));
+    if(!grid.has(k))grid.set(k,[]); grid.get(k).push(idx); });
+  const lp=[], lc=[], ls=[];
+  const maxD2=(0.14)**2;
+  pts.forEach((p,idx)=>{
+    const gx=Math.floor(p.px/cell),gy=Math.floor(p.py/cell),gz=Math.floor(p.pz/cell);
+    let near=[];
+    for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)for(let c=-1;c<=1;c++){const arr=grid.get(key(gx+a,gy+b,gz+c)); if(arr)near.push(...arr);}
+    near=near.filter(j=>j>idx).map(j=>({j,d:(p.px-pts[j].px)**2+(p.py-pts[j].py)**2+(p.pz-pts[j].pz)**2}))
+             .filter(n=>n.d<maxD2).sort((a,b)=>a.d-b.d).slice(0,2);
+    for(const n of near){ const q=pts[n.j];
+      lp.push(p.px,p.py,p.pz, q.px,q.py,q.pz);
+      lc.push(col[idx*3],col[idx*3+1],col[idx*3+2], col[n.j*3],col[n.j*3+1],col[n.j*3+2]);
+      const s1=idx, s2=n.j;
+      ls.push(scat[s1*3],scat[s1*3+1],scat[s1*3+2], scat[s2*3],scat[s2*3+1],scat[s2*3+2]);
     }
-    // wires
-    if (lineA>0.02){
-      ctx.lineWidth=1*DPR;
-      for (const [a,b] of edges){
-        const pa=particles[a], pb=particles[b];
-        ctx.strokeStyle=`rgba(${ACC[0]},${ACC[1]},${ACC[2]},${lineA*0.5*(0.4+pa.b)})`;
-        ctx.beginPath(); ctx.moveTo(pa.x,pa.y); ctx.lineTo(pb.x,pb.y); ctx.stroke();
-      }
-    }
-    // nodes
-    for (const p of particles){
-      const r=(0.6+p.w*1.8)*DPR;
-      const a=(0.35+p.b*0.65)*appear*(0.55+0.45*(1-scatter));
-      ctx.fillStyle=`rgba(${ACC[0]},${ACC[1]},${ACC[2]},${a})`;
-      ctx.beginPath(); ctx.arc(p.x,p.y,r,0,6.283); ctx.fill();
-    }
-    requestAnimationFrame(loop);
-  }
+  });
+  const lg=new THREE.BufferGeometry();
+  lg.setAttribute('position',new THREE.Float32BufferAttribute(lp,3));
+  lg.setAttribute('aColor',new THREE.Float32BufferAttribute(lc,3));
+  lg.setAttribute('aScatter',new THREE.Float32BufferAttribute(ls,3));
+  const lmat=new THREE.ShaderMaterial({
+    uniforms, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending,
+    vertexShader:`
+      uniform float uProgress; attribute vec3 aColor; attribute vec3 aScatter;
+      varying vec3 vC; varying float vF;
+      void main(){ vC=aColor; vec3 p=position+aScatter*uProgress;
+        gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0); vF=1.0-uProgress; }`,
+    fragmentShader:`varying vec3 vC; varying float vF;
+      void main(){ gl_FragColor=vec4(vC, vF*vF*0.32); }`
+  });
+  group.add(new THREE.LineSegments(lg,lmat));
+}
 
-  addEventListener('resize', ()=>{ size(); if(built && SB){ layout(chosenCache, SB.sw, SB.sh); buildEdges(); } }, {passive:true});
-  // keep a ref for resize relayout
-  let chosenCache=null;
-  const _layout=layout; layout=function(c,sw,sh){ chosenCache=c; return _layout(c,sw,sh); };
+// ---- interaction ----
+let prog=0, tp=0;
+addEventListener('scroll',()=>{ tp=Math.min(1,Math.max(0, scrollY/(innerHeight*0.92))); },{passive:true});
+let mx=0,my=0,tmx=0,tmy=0;
+addEventListener('pointermove',e=>{ tmx=(e.clientX/innerWidth-0.5); tmy=(e.clientY/innerHeight-0.5); },{passive:true});
+addEventListener('resize',resize,{passive:true});
 
-  // hero text in + section reveals
-  addEventListener('load', ()=> document.getElementById('hero').classList.add('in'));
-  document.getElementById('hero').classList.add('in');
-  const io=new IntersectionObserver((es)=>{ es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('vis'); io.unobserve(e.target);} }); },{threshold:0.18});
-  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-})();
+const clock=new THREE.Clock();
+let intro=0;
+function animate(){
+  const t=clock.getElapsedTime();
+  intro+=(1-intro)*0.02;
+  prog+=(tp-prog)*0.08;
+  mx+=(tmx-mx)*0.05; my+=(tmy-my)*0.05;
+  uniforms.uTime.value=t;
+  uniforms.uProgress.value=Math.max(prog, 1-intro);
+  uniforms.uPR.value=PR;
+  // 3D rotation: gentle auto-yaw + mouse parallax
+  group.rotation.y = Math.sin(t*0.25)*0.28 + mx*0.9;
+  group.rotation.x = -my*0.5 + Math.sin(t*0.2)*0.04;
+  camera.position.x += (mx*0.5 - camera.position.x)*0.05;
+  camera.lookAt(0,0,0);
+  renderer.render(scene,camera);
+  requestAnimationFrame(animate);
+}
+animate();
+
+// hero text + section reveals
+document.getElementById('hero').classList.add('in');
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){e.target.classList.add('vis'); io.unobserve(e.target);} }),{threshold:0.18});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
 </body>
 </html>
