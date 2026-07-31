@@ -206,41 +206,43 @@ const img = new Image();
 img.onload = build; img.src = 'chad-hero.jpg'; if (img.complete && img.naturalWidth) build();
 
 function build(){
-  const sw=170, sh=Math.round(sw*img.height/img.width);
+  const sw=240, sh=Math.round(sw*img.height/img.width);
   const o=document.createElement('canvas'); o.width=sw; o.height=sh;
   const oc=o.getContext('2d'); oc.drawImage(img,0,0,sw,sh);
   const d=oc.getImageData(0,0,sw,sh).data;
 
   const pos=[], col=[], scat=[], siz=[];
-  const pts=[]; // keep for wiring
+  const pts=[], wpts=[]; // pts = all kept points; wpts = decimated set used for wiring
   const S=2.9, ASPECT=sw/sh;
-  const acc=new THREE.Color(0x4CA8FF), acc2=new THREE.Color(0xBFE6FF);
+  // value-accurate blue ramp (dark→mid→bright) preserves the tones that read as a face
+  const cD=new THREE.Color(0x244a70), cM=new THREE.Color(0x69B2F0), cB=new THREE.Color(0xF2FAFF);
+  let n=0;
   for(let y=0;y<sh;y++){
     for(let x=0;x<sw;x++){
+      const nx=(x/sw-0.5), ny=(y/sh-0.44);
+      const fall=Math.max(0,1-(nx*nx*2.9+ny*ny*2.0));
+      if (fall<0.20) continue;              // elliptical head mask — keeps hair, brows, eyes (the identifying features)
+      if (Math.random()>0.5) continue;      // thin for even coverage / performance
       const i=(y*sw+x)*4;
       const b=(d[i]+d[i+1]+d[i+2])/3/255;
-      const nx=(x/sw-0.5), ny=(y/sh-0.44);
-      const fall=Math.max(0,1-(nx*nx*3.0+ny*ny*2.1));
-      if (b*fall<0.33) continue;
-      // 3D position: elliptical bulge gives the head real volume
-      const px=nx*S*ASPECT;
-      const py=-ny*S;
+      const bb=Math.pow(b,0.58);            // lift midtones so the face reads brighter
+      const px=nx*S*ASPECT, py=-ny*S;
       const r2=(nx/0.34)**2+(ny/0.44)**2;
       const bulge=Math.sqrt(Math.max(0,1-r2));
-      const pz=bulge*1.05 + b*0.12 - 0.15;
+      const pz=bulge*0.72 + b*0.10 - 0.10;  // gentler volume → more photo-true front view, still 3D when turned
       pos.push(px,py,pz);
-      // colour: brighter → whiter blue
-      const c=acc.clone().lerp(acc2, Math.min(1,b*1.15));
+      const c = bb<0.5 ? cD.clone().lerp(cM, bb*2.0) : cM.clone().lerp(cB, (bb-0.5)*2.0);
       col.push(c.r,c.g,c.b);
-      // scatter direction (outward in 3D + jitter)
       const jl=1.6+Math.random()*2.4;
       const sxv=px*0.6+(Math.random()-0.5)*2.2;
       const syv=py*0.6+(Math.random()-0.5)*2.2;
       const szv=(pz+0.3)*1.2+(Math.random()-0.5)*2.4;
       const len=Math.hypot(sxv,syv,szv)||1;
       scat.push(sxv/len*jl, syv/len*jl, szv/len*jl);
-      siz.push((0.5+b*1.7));
-      pts.push({px,py,pz, si:pts.length});
+      siz.push(0.42 + b*1.35 + bulge*0.15);
+      const rec={px,py,pz, si:n};
+      pts.push(rec); if(n%3===0) wpts.push(rec);
+      n++;
     }
   }
 
@@ -262,7 +264,7 @@ function build(){
         p += 0.03*vec3(sin(uTime*0.6+position.y*3.0), cos(uTime*0.5+position.x*3.0), sin(uTime*0.4+position.z*3.0))*(1.0-uProgress);
         vec4 mv=modelViewMatrix*vec4(p,1.0);
         gl_Position=projectionMatrix*mv;
-        gl_PointSize=aSize*uSize*uPR*(1.0/-mv.z)*2.4;
+        gl_PointSize=aSize*uSize*uPR*(1.0/-mv.z)*1.9;
         vF=1.0-uProgress;
       }`,
     fragmentShader:`
@@ -271,27 +273,26 @@ function build(){
         vec2 c=gl_PointCoord-0.5; float dd=length(c);
         if(dd>0.5) discard;
         float a=smoothstep(0.5,0.0,dd);
-        gl_FragColor=vec4(vC, a*(0.30+0.70*vF));
+        gl_FragColor=vec4(vC, a*(0.84+0.16*vF));
       }`
   });
   group.add(new THREE.Points(g,pmat));
 
   // ---- wires: connect nearby points in 3D ----
-  const cell=0.12, grid=new Map(), key=(a,b,c)=>a+'|'+b+'|'+c;
-  pts.forEach((p,idx)=>{ const k=key(Math.floor(p.px/cell),Math.floor(p.py/cell),Math.floor(p.pz/cell));
+  const cell=0.11, grid=new Map(), key=(a,b,c)=>a+'|'+b+'|'+c;
+  wpts.forEach((p,idx)=>{ const k=key(Math.floor(p.px/cell),Math.floor(p.py/cell),Math.floor(p.pz/cell));
     if(!grid.has(k))grid.set(k,[]); grid.get(k).push(idx); });
   const lp=[], lc=[], ls=[];
-  const maxD2=(0.14)**2;
-  pts.forEach((p,idx)=>{
+  const maxD2=(0.13)**2;
+  wpts.forEach((p,idx)=>{
     const gx=Math.floor(p.px/cell),gy=Math.floor(p.py/cell),gz=Math.floor(p.pz/cell);
     let near=[];
     for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)for(let c=-1;c<=1;c++){const arr=grid.get(key(gx+a,gy+b,gz+c)); if(arr)near.push(...arr);}
-    near=near.filter(j=>j>idx).map(j=>({j,d:(p.px-pts[j].px)**2+(p.py-pts[j].py)**2+(p.pz-pts[j].pz)**2}))
-             .filter(n=>n.d<maxD2).sort((a,b)=>a.d-b.d).slice(0,2);
-    for(const n of near){ const q=pts[n.j];
+    near=near.filter(j=>j>idx).map(j=>({j,d:(p.px-wpts[j].px)**2+(p.py-wpts[j].py)**2+(p.pz-wpts[j].pz)**2}))
+             .filter(nn=>nn.d<maxD2).sort((a,b)=>a.d-b.d).slice(0,1);
+    for(const nn of near){ const q=wpts[nn.j], s1=p.si, s2=q.si;
       lp.push(p.px,p.py,p.pz, q.px,q.py,q.pz);
-      lc.push(col[idx*3],col[idx*3+1],col[idx*3+2], col[n.j*3],col[n.j*3+1],col[n.j*3+2]);
-      const s1=idx, s2=n.j;
+      lc.push(col[s1*3],col[s1*3+1],col[s1*3+2], col[s2*3],col[s2*3+1],col[s2*3+2]);
       ls.push(scat[s1*3],scat[s1*3+1],scat[s1*3+2], scat[s2*3],scat[s2*3+1],scat[s2*3+2]);
     }
   });
@@ -307,7 +308,7 @@ function build(){
       void main(){ vC=aColor; vec3 p=position+aScatter*uProgress;
         gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0); vF=1.0-uProgress; }`,
     fragmentShader:`varying vec3 vC; varying float vF;
-      void main(){ gl_FragColor=vec4(vC, vF*vF*0.32); }`
+      void main(){ float la=sin(vF*3.14159)*0.42; gl_FragColor=vec4(vC, la); }`
   });
   group.add(new THREE.LineSegments(lg,lmat));
 }
@@ -323,15 +324,14 @@ const clock=new THREE.Clock();
 let intro=0;
 function animate(){
   const t=clock.getElapsedTime();
-  intro+=(1-intro)*0.02;
-  prog+=(tp-prog)*0.08;
+  prog+=(tp-prog)*0.10;
   mx+=(tmx-mx)*0.05; my+=(tmy-my)*0.05;
   uniforms.uTime.value=t;
-  uniforms.uProgress.value=Math.max(prog, 1-intro);
+  uniforms.uProgress.value=prog;
   uniforms.uPR.value=PR;
   // 3D rotation: gentle auto-yaw + mouse parallax
-  group.rotation.y = Math.sin(t*0.25)*0.28 + mx*0.9;
-  group.rotation.x = -my*0.5 + Math.sin(t*0.2)*0.04;
+  group.rotation.y = Math.sin(t*0.2)*0.10 + mx*0.6;
+  group.rotation.x = -my*0.35 + Math.sin(t*0.18)*0.02;
   camera.position.x += (mx*0.5 - camera.position.x)*0.05;
   camera.lookAt(0,0,0);
   renderer.render(scene,camera);
@@ -339,6 +339,9 @@ function animate(){
 }
 animate();
 
+// always open on the hero (never a restored scroll position)
+try{ history.scrollRestoration='manual'; }catch(e){}
+window.scrollTo(0,0);
 // hero text + section reveals
 document.getElementById('hero').classList.add('in');
 const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){e.target.classList.add('vis'); io.unobserve(e.target);} }),{threshold:0.18});
