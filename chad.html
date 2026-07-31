@@ -330,8 +330,8 @@ function animate(){
   uniforms.uProgress.value=prog;
   uniforms.uPR.value=PR;
   // 3D rotation: gentle auto-yaw + mouse parallax
-  group.rotation.y = Math.sin(t*0.2)*0.10 + mx*0.6;
-  group.rotation.x = -my*0.35 + Math.sin(t*0.18)*0.02;
+  group.rotation.y = mx*0.42 + Math.sin(t*0.25)*0.02;   // front-facing at rest; gentle mouse parallax only
+  group.rotation.x = -my*0.24 + Math.sin(t*0.2)*0.012;
   camera.position.x += (mx*0.5 - camera.position.x)*0.05;
   camera.lookAt(0,0,0);
   renderer.render(scene,camera);
