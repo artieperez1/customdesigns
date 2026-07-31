@@ -199,7 +199,9 @@ function resize(){ PR=Math.min(devicePixelRatio||1,2); renderer.setPixelRatio(PR
   camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); }
 resize();
 
-const uniforms = { uProgress:{value:0}, uTime:{value:0}, uSize:{value:1}, uPR:{value:PR} };
+const uniforms = { uProgress:{value:0}, uTime:{value:0}, uSize:{value:1}, uPR:{value:PR}, uOpacity:{value:0} };
+let photoPlane=null;
+function smooth(a,b,x){ x=Math.min(1,Math.max(0,(x-a)/(b-a))); return x*x*(3-2*x); }
 
 // ---- build the 3D point cloud from the portrait ----
 const img = new Image();
@@ -268,12 +270,13 @@ function build(){
         vF=1.0-uProgress;
       }`,
     fragmentShader:`
+      uniform float uOpacity;
       varying vec3 vC; varying float vF;
       void main(){
         vec2 c=gl_PointCoord-0.5; float dd=length(c);
         if(dd>0.5) discard;
         float a=smoothstep(0.5,0.0,dd);
-        gl_FragColor=vec4(vC, a*(0.84+0.16*vF));
+        gl_FragColor=vec4(vC, a*(0.84+0.16*vF)*uOpacity);
       }`
   });
   group.add(new THREE.Points(g,pmat));
@@ -307,10 +310,22 @@ function build(){
       varying vec3 vC; varying float vF;
       void main(){ vC=aColor; vec3 p=position+aScatter*uProgress;
         gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0); vF=1.0-uProgress; }`,
-    fragmentShader:`varying vec3 vC; varying float vF;
-      void main(){ float la=sin(vF*3.14159)*0.42; gl_FragColor=vec4(vC, la); }`
+    fragmentShader:`uniform float uOpacity; varying vec3 vC; varying float vF;
+      void main(){ float la=sin(vF*3.14159)*0.42*uOpacity; gl_FragColor=vec4(vC, la); }`
   });
   group.add(new THREE.LineSegments(lg,lmat));
+
+  // real photo plane — the recognizable "starts as his head" layer that dissolves into the cloud
+  const tex=new THREE.TextureLoader().load('chad-hero.jpg');
+  if('colorSpace' in tex) tex.colorSpace=THREE.SRGBColorSpace;
+  const pw=S*ASPECT, ph=S;               // maps the full portrait to the same space as the points
+  photoPlane=new THREE.Mesh(
+    new THREE.PlaneGeometry(pw, ph),
+    new THREE.MeshBasicMaterial({ map:tex, transparent:true, opacity:1, depthWrite:false, depthTest:false })
+  );
+  photoPlane.position.set(0, -0.06*S, 0.9);
+  photoPlane.renderOrder=1;
+  group.add(photoPlane);
 }
 
 // ---- interaction ----
@@ -326,9 +341,15 @@ function animate(){
   const t=clock.getElapsedTime();
   prog+=(tp-prog)*0.10;
   mx+=(tmx-mx)*0.05; my+=(tmy-my)*0.05;
+  // sequence: photo (recognizable) → dissolves into formed points → scatter into the web
+  const scatterP = smooth(0.34, 1.0, prog);   // points hold formed until photo has handed off, then scatter
+  const photoOp  = 1.0 - smooth(0.05, 0.26, prog);
+  const cloudOp  = smooth(0.10, 0.28, prog);
   uniforms.uTime.value=t;
-  uniforms.uProgress.value=prog;
+  uniforms.uProgress.value=scatterP;
+  uniforms.uOpacity.value=cloudOp;
   uniforms.uPR.value=PR;
+  if(photoPlane) photoPlane.material.opacity=photoOp;
   // 3D rotation: gentle auto-yaw + mouse parallax
   group.rotation.y = mx*0.42 + Math.sin(t*0.25)*0.02;   // front-facing at rest; gentle mouse parallax only
   group.rotation.x = -my*0.24 + Math.sin(t*0.2)*0.012;
