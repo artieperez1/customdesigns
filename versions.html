@@ -39,6 +39,13 @@
   .body p{color:var(--mut);font-size:14.5px;line-height:1.55;margin-bottom:20px;}
   .open{margin-top:auto;font-family:var(--mono);font-size:13px;letter-spacing:.5px;color:var(--acc);display:inline-flex;align-items:center;gap:8px;}
   .vcard:hover .open{gap:12px;}
+  /* CSS thumbnail for the Torq airline page (no poster asset) */
+  .thumb.sky{background:
+      radial-gradient(90% 130% at 20% 10%, rgba(45,83,242,.35), transparent 60%),
+      radial-gradient(80% 120% at 90% 100%, rgba(56,225,214,.18), transparent 60%),
+      linear-gradient(180deg,#0c1120,#070a13);
+    display:flex;align-items:center;justify-content:center;}
+  .thumb.sky .wm{font-family:var(--disp);font-weight:600;font-size:40px;letter-spacing:-1.5px;color:#EAF0FF;}
 
   footer{border-top:1px solid var(--line);padding:34px 0;font-family:var(--mono);font-size:12px;color:var(--mut);letter-spacing:.5px;}
   @media(max-width:900px){.grid{grid-template-columns:1fr;} .wrap{padding:0 24px;}}
@@ -87,6 +94,14 @@
       <h3>Ignition</h3>
       <p>A cinematic full-screen intro with sound — data-tunnel, ignition, a brain awakening — that fires up, then drops you into the electric experience.</p>
       <span class="open">Open V4 →</span>
+    </div>
+  </a>
+  <a class="vcard" href="airline.html">
+    <div class="thumb sky"><span class="wm">Ascend.</span><span class="chip">AIR</span></div>
+    <div class="body">
+      <h3>Airline Industry</h3>
+      <p>A Torq-branded industry page rebuilt from the live gotorq.com/industries/airline content — a full-screen jet-video "Ascend." hero, opportunities, packaged services, and leadership.</p>
+      <span class="open">Open Airline →</span>
     </div>
   </a>
 </section>
