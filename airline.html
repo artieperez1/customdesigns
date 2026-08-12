@@ -6,80 +6,70 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Torq — Airline Industry</title>
 <meta property="og:title" content="Torq — Airline Industry">
-<meta property="og:description" content="Ascend. Aligning the flight path from strategy through execution.">
+<meta property="og:description" content="Premium. Accessible. Your dedication deserves recognition.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
   /* ---- reset ---- */
   *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;scroll-padding-top:88px;}
+  html{scroll-behavior:smooth;}
   body{
     font-family:'Inter',system-ui,-apple-system,sans-serif;
     -webkit-font-smoothing:antialiased;
-    color:#202A36; background:#f9fafb;
+    color:#202A36; background:#f9fafb;   /* bg-gray-50 */
   }
   a{color:inherit;text-decoration:none;}
   ::selection{background:#202A36;color:#fff;}
 
   /* palette:
-     navy #202A36 · navy-hover #1a2229 · ink #111827
-     gray 50 #f9fafb · 100 #f3f4f6 · 200 #e5e7eb · 300 #d1d5db
-     400 #9ca3af · 500 #6b7280 · 600 #4b5563 · 700 #374151
+     navy #202A36 · navy-hover #1a2229 · ink/gray-900 #111827
+     gray 50 #f9fafb · 200 #e5e7eb · 300 #d1d5db · 400 #9ca3af
+     500 #6b7280 · 600 #4b5563 · 700 #374151 · 800 #1f2937
      accent (torq electric) #2D53F2 */
 
   .wrap{max-width:80rem;margin:0 auto;padding:0 2rem;}
 
-  /* ---------- NAV ---------- */
-  header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s,box-shadow .3s;
-    border-bottom:1px solid transparent;}
-  header.solid{background:rgba(249,250,251,.85);backdrop-filter:blur(12px);border-bottom-color:#e5e7eb;}
-  .nav{max-width:80rem;margin:0 auto;padding:1.25rem 2rem;display:flex;align-items:center;justify-content:space-between;position:relative;}
-  .brand{font-size:1.5rem;font-weight:700;letter-spacing:-.02em;color:#202A36;}
-  .brand .dot{color:#2D53F2;}
-  .menu{display:none;align-items:center;gap:2.25rem;}
-  .menu a{color:#374151;font-weight:500;font-size:.95rem;transition:color .2s;}
-  .menu a:hover{color:#202A36;}
-  .nav-cta{display:none;}
-  .btn{
-    display:inline-flex;align-items:center;gap:.5rem;
-    padding:.6rem 1.15rem;border-radius:9999px;
-    font-weight:500;font-size:.95rem;font-family:inherit;border:0;cursor:pointer;
-    transition:background-color .2s,color .2s,transform .2s,box-shadow .2s;
-  }
-  .btn--solid{background:#202A36;color:#fff;}
-  .btn--solid:hover{background:#1a2229;transform:translateY(-1px);}
-  .btn--ghost{background:#e5e7eb;color:#1f2937;}
-  .btn--ghost:hover{background:#d1d5db;}
-  .btn--lg{padding:.8rem 1.5rem;font-size:1rem;}
+  /* ---------- OUTER + HERO ---------- */
+  .page{min-height:100vh;background:#f9fafb;}
+  .hero{position:relative;height:100vh;overflow:hidden;}
+  .hero__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;}
+  .hero__wrap{position:relative;z-index:10;height:100%;display:flex;flex-direction:column;}
 
-  .burger{display:inline-flex;align-items:center;justify-content:center;background:none;border:0;cursor:pointer;color:#202A36;padding:.25rem;line-height:0;}
+  /* ---------- NAV (max-w-7xl, px-8 py-6) ---------- */
+  nav.topnav{width:100%;max-width:80rem;margin:0 auto;padding:1.5rem 2rem;
+    display:flex;align-items:center;justify-content:space-between;position:relative;}
+  .brand{font-size:1.5rem;line-height:2rem;font-weight:600;color:#111827;letter-spacing:-.01em;} /* text-2xl semibold gray-900 */
+  .menu{display:none;align-items:center;gap:2.5rem;}
+  .menu a{color:#111827;font-weight:500;transition:color .2s;}   /* gray-900 → hover gray-700 */
+  .menu a:hover{color:#374151;}
+  .burger{display:inline-flex;align-items:center;justify-content:center;background:none;border:0;cursor:pointer;color:#111827;padding:.25rem;line-height:0;}
   .burger svg{width:26px;height:26px;}
-  .mobile-menu{position:absolute;top:100%;left:2rem;right:2rem;background:rgba(255,255,255,.96);
-    backdrop-filter:blur(12px);border-radius:.9rem;box-shadow:0 16px 40px rgba(16,24,40,.14);
-    padding:.5rem;display:none;flex-direction:column;z-index:60;}
+  .mobile-menu{position:absolute;top:100%;left:2rem;right:2rem;background:rgba(255,255,255,.95);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    border-radius:.75rem;box-shadow:0 10px 30px rgba(0,0,0,.15);padding:.5rem;
+    display:none;flex-direction:column;z-index:30;}
   .mobile-menu.open{display:flex;}
-  .mobile-menu a{padding:.85rem 1rem;border-radius:.55rem;color:#202A36;font-weight:500;transition:background .18s;}
-  .mobile-menu a:hover{background:#f3f4f6;}
+  .mobile-menu a{padding:.75rem 1rem;border-radius:.5rem;color:#111827;font-weight:500;transition:color .2s,background-color .2s;}
+  .mobile-menu a:hover{color:#374151;background:rgba(0,0,0,.04);}
 
-  /* ---------- HERO ---------- */
-  .hero{position:relative;height:100vh;min-height:640px;overflow:hidden;}
-  .hero__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:opacity .6s ease;}
-  /* soft light wash so dark type stays legible over the footage */
-  .hero__wash{position:absolute;inset:0;z-index:1;
-    background:linear-gradient(180deg, rgba(249,250,251,.62) 0%, rgba(249,250,251,.22) 34%, rgba(249,250,251,.30) 68%, rgba(249,250,251,.86) 100%);}
-  .hero__inner{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 1.5rem 0;}
-  .eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#4b5563;margin-bottom:1.25rem;}
-  .eyebrow b{color:#2D53F2;font-weight:600;}
-  h1.hero-h{font-weight:700;letter-spacing:-.055em;line-height:.92;color:#202A36;font-size:clamp(4.5rem,15vw,11rem);}
-  .hero__sub{margin-top:1.5rem;max-width:40rem;font-size:clamp(1.05rem,2vw,1.3rem);line-height:1.5;color:#4b5563;}
-  .hero__sub b{color:#202A36;font-weight:600;}
-  .hero__cta{margin-top:2.25rem;display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;}
-  .scroll-hint{position:absolute;bottom:1.75rem;left:50%;transform:translateX(-50%);z-index:2;
-    font-family:inherit;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#6b7280;display:flex;flex-direction:column;align-items:center;gap:.5rem;}
-  .scroll-hint .line{width:1px;height:34px;background:linear-gradient(#9ca3af,transparent);}
+  /* ---------- HERO CONTENT (centered, -mt-80) ---------- */
+  .hero__main{flex:1 1 0%;display:flex;align-items:center;justify-content:center;}
+  .hero__content{text-align:center;margin-top:-20rem;padding:0 1.5rem;display:flex;flex-direction:column;align-items:center;}
+  .label{font-size:.875rem;font-weight:600;color:#4b5563;letter-spacing:.05em;text-transform:uppercase;margin-bottom:1rem;} /* PRIVATE JETS */
+  .headline{line-height:1;letter-spacing:-.05em;font-weight:400;font-size:3.75rem;}       /* text-6xl */
+  .headline .l1{display:block;color:#6b7280;}     /* gray-500 */
+  .headline .l2{display:block;color:#202A36;margin-top:-12px;}
+  .subtitle{font-size:1.125rem;color:#4b5563;max-width:42rem;margin:1.25rem auto 1.5rem;}  /* text-lg gray-600 */
+  .hero__cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+  .hbtn{padding:.5rem 1rem;border-radius:9999px;font-weight:500;font-size:1rem;font-family:inherit;border:0;cursor:pointer;
+    transition:background-color .2s,color .2s;}
+  .hbtn--ghost{background:#d1d5db;color:#1f2937;}     /* gray-300 / gray-800 */
+  .hbtn--ghost:hover{background:#9ca3af;}             /* gray-400 */
+  .hbtn--solid{background:#202A36;color:#fff;}
+  .hbtn--solid:hover{background:#1a2229;}
 
   /* ---------- SECTION SHELL ---------- */
   section{position:relative;}
@@ -96,9 +86,7 @@
   .stack .l2{display:block;color:#202A36;margin-top:-.14em;}
   .overview .body p{font-size:1.08rem;line-height:1.8;color:#4b5563;margin-bottom:1.25rem;}
   .overview .body p:last-child{margin-bottom:0;}
-  @media(min-width:900px){
-    .overview .wrap{grid-template-columns:.9fr 1.1fr;gap:5rem;align-items:start;}
-  }
+  @media(min-width:900px){ .overview .wrap{grid-template-columns:.9fr 1.1fr;gap:5rem;align-items:start;} }
 
   /* ---------- CARD GRID ---------- */
   .grid{display:grid;grid-template-columns:1fr;gap:1.5rem;}
@@ -129,9 +117,10 @@
   .final h2{color:#fff;max-width:20ch;margin:0 auto;}
   .final .kicker{color:#8ea2ff;}
   .final p{max-width:52ch;margin:1.4rem auto 0;color:#b9c1cc;font-size:1.1rem;line-height:1.6;}
-  .final .btn--solid{background:#fff;color:#202A36;}
-  .final .btn--solid:hover{background:#eef0f3;}
   .final .cta{margin-top:2.25rem;display:flex;justify-content:center;}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.5rem;border-radius:9999px;font-weight:500;font-size:1rem;
+    background:#fff;color:#202A36;transition:background-color .2s,transform .2s;}
+  .btn:hover{background:#eef0f3;transform:translateY(-1px);}
 
   /* ---------- FOOTER ---------- */
   footer{background:#f9fafb;border-top:1px solid #e5e7eb;padding:4rem 0 2.5rem;}
@@ -151,265 +140,244 @@
   .rv.in{opacity:1;transform:none;}
   @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none;}}
 
-  @media(min-width:820px){
+  /* responsive breakpoints (mobile-first → md → lg) */
+  @media(min-width:768px){
     .menu{display:flex;}
-    .nav-cta{display:inline-flex;}
     .burger{display:none;}
+    .mobile-menu{display:none !important;}
+    .headline{font-size:4.5rem;}   /* md:text-7xl */
+    .subtitle{font-size:1.25rem;}  /* md:text-xl */
   }
+  @media(min-width:1024px){ .headline{font-size:6rem;} } /* lg:text-8xl */
+  @media(max-height:680px){ .hero__content{margin-top:-8rem;} }
 </style>
 </head>
 <body>
+<div class="page">
 
-<header id="hdr">
-  <div class="nav">
-    <a class="brand" href="index.html">Torq<span class="dot">.</span></a>
-    <nav class="menu">
-      <a href="#overview">Overview</a>
-      <a href="#opportunities">Opportunities</a>
-      <a href="#help">How we help</a>
-      <a href="#packages">Services</a>
-      <a href="#team">Team</a>
-    </nav>
-    <a href="#contact" class="btn btn--solid nav-cta">Book a consult</a>
-    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false">
-      <svg id="icon-menu" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
-      <svg id="icon-x" style="display:none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-    </button>
-    <div class="mobile-menu" id="mobileMenu">
-      <a href="#overview">Overview</a>
-      <a href="#opportunities">Opportunities</a>
-      <a href="#help">How we help</a>
-      <a href="#packages">Services</a>
-      <a href="#team">Team</a>
-      <a href="#contact">Book a consult</a>
-    </div>
-  </div>
-</header>
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <video class="hero__video" autoplay muted loop playsinline
+      src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260328_091828_e240eb17-6edc-4129-ad9d-98678e3fd238.mp4"></video>
 
-<!-- ================= HERO ================= -->
-<section class="hero">
-  <!-- Two stacked copies crossfade at the loop seam so the ~10s clip loops
-       seamlessly (no hard cut). Clean Higgsfield jet render — consistent
-       geometry throughout, no morphing. -->
-  <video id="vidA" class="hero__video" autoplay muted playsinline preload="auto">
-    <source src="https://d8j0ntlcm91z4.cloudfront.net/user_3Frx3AhmdKKBcoyH6kCDPEQYUsy/hf_20260812_222939_6cf74311-97a6-4952-b225-cb283a2dab9e.mp4" type="video/mp4">
-    <source src="jet-hero-torq.mp4" type="video/mp4">
-  </video>
-  <video id="vidB" class="hero__video" muted playsinline preload="auto" style="opacity:0;">
-    <source src="https://d8j0ntlcm91z4.cloudfront.net/user_3Frx3AhmdKKBcoyH6kCDPEQYUsy/hf_20260812_222939_6cf74311-97a6-4952-b225-cb283a2dab9e.mp4" type="video/mp4">
-    <source src="jet-hero-torq.mp4" type="video/mp4">
-  </video>
-  <div class="hero__wash"></div>
-  <div class="hero__inner">
-    <p class="eyebrow"><b>Torq</b> · Airline Industry</p>
-    <h1 class="hero-h">Ascend.</h1>
-    <p class="hero__sub">Aligning the flight path from <b>strategy through execution.</b></p>
-    <div class="hero__cta">
-      <a href="#contact" class="btn btn--solid btn--lg">Talk to our team</a>
-      <a href="#help" class="btn btn--ghost btn--lg">How we help</a>
-    </div>
-  </div>
-  <div class="scroll-hint"><span>Scroll</span><span class="line"></span></div>
-</section>
+    <div class="hero__wrap">
+      <!-- Navigation -->
+      <nav class="topnav">
+        <span class="brand">Torq</span>
+        <div class="menu">
+          <a href="#top">Start</a>
+          <a href="#overview">Story</a>
+          <a href="#packages">Rates</a>
+          <a href="#help">Benefits</a>
+          <a href="#contact">FAQ</a>
+        </div>
+        <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false">
+          <svg id="icon-menu" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+          <svg id="icon-x" style="display:none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <div class="mobile-menu" id="mobileMenu">
+          <a href="#top">Start</a>
+          <a href="#overview">Story</a>
+          <a href="#packages">Rates</a>
+          <a href="#help">Benefits</a>
+          <a href="#contact">FAQ</a>
+        </div>
+      </nav>
 
-<!-- ================= OVERVIEW ================= -->
-<section class="overview sec" id="overview">
-  <div class="wrap">
-    <div class="rv">
-      <span class="kicker">Overview</span>
-      <h2 class="stack"><span class="l1">Turbulent skies.</span><span class="l2">Smooth landings.</span></h2>
-      <p style="margin-top:1.25rem;color:#4b5563;font-size:1.1rem;line-height:1.6;">From data-driven operations to modernized solutions, let's elevate your airline's future.</p>
+      <!-- Hero content -->
+      <div class="hero__main" id="top">
+        <div class="hero__content">
+          <p class="label">Private Jets</p>
+          <h1 class="headline">
+            <span class="l1">Premium.</span>
+            <span class="l2">Accessible.</span>
+          </h1>
+          <p class="subtitle">Your dedication deserves recognition.</p>
+          <div class="hero__cta">
+            <a href="#overview" class="hbtn hbtn--ghost">Discover</a>
+            <a href="#contact" class="hbtn hbtn--solid">Book Now</a>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="body rv">
-      <p>Airlines face constant pressure to balance customer experience, operational resilience, and costs — all while pursuing innovation at every level of the organization. In today's dynamic aviation landscape, carriers must navigate complex regulatory environments, fluctuating fuel prices, and evolving passenger expectations.</p>
-      <p>We help carriers implement practical solutions powered by predictive insights to turn market turbulence into opportunity. By deploying flexible engagement models across a variety of initiative types and sizes, we transform reactive programs into cost-efficient, high-value results. Our teams also modernize legacy systems across all areas of the business through scalable architectures via AI-enabled teams. Through strategic partnerships and deep industry expertise, we deliver measurable outcomes that drive operational excellence and enhance passenger satisfaction.</p>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- ================= OPPORTUNITIES ================= -->
-<section class="sec" id="opportunities">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="kicker">Industry Opportunities</span>
-      <h2>Where the biggest gains are hiding</h2>
-      <p>Key challenges in the airline industry that present opportunities for transformation and innovation.</p>
-    </div>
-    <div class="grid cols-2">
-      <div class="card rv">
-        <div class="row"><span class="num">01</span><span class="tag">Enterprise Transformation</span></div>
-        <h3>Operational Disruptions and Schedule Volatility</h3>
-        <p>Flight delays and operational disruptions continue to challenge airlines globally.</p>
+  <!-- ================= OVERVIEW ================= -->
+  <section class="overview sec" id="overview">
+    <div class="wrap">
+      <div class="rv">
+        <span class="kicker">Overview</span>
+        <h2 class="stack"><span class="l1">Turbulent skies.</span><span class="l2">Smooth landings.</span></h2>
+        <p style="margin-top:1.25rem;color:#4b5563;font-size:1.1rem;line-height:1.6;">From data-driven operations to modernized solutions, let's elevate your airline's future.</p>
       </div>
-      <div class="card rv">
-        <div class="row"><span class="num">02</span><span class="tag">Digital Engineering</span></div>
-        <h3>Legacy Systems and Siloed Digital Infrastructure</h3>
-        <p>Fragmented, decades-old systems limit agility and inflate IT maintenance costs.</p>
-      </div>
-      <div class="card rv">
-        <div class="row"><span class="num">03</span><span class="tag">Finance &amp; Accounting</span></div>
-        <h3>Mounting Cost Pressures and Financial Volatility</h3>
-        <p>Fuel costs and demand fluctuations create constant margin pressure for airlines.</p>
-      </div>
-      <div class="card rv">
-        <div class="row"><span class="num">04</span><span class="tag">Digital Products</span></div>
-        <h3>Shifting Traveler Expectations and Loyalty Decline</h3>
-        <p>Digital-native travelers demand better experiences and personalized services.</p>
+      <div class="body rv">
+        <p>Airlines face constant pressure to balance customer experience, operational resilience, and costs — all while pursuing innovation at every level of the organization. In today's dynamic aviation landscape, carriers must navigate complex regulatory environments, fluctuating fuel prices, and evolving passenger expectations.</p>
+        <p>We help carriers implement practical solutions powered by predictive insights to turn market turbulence into opportunity. By deploying flexible engagement models across a variety of initiative types and sizes, we transform reactive programs into cost-efficient, high-value results. Our teams also modernize legacy systems across all areas of the business through scalable architectures via AI-enabled teams. Through strategic partnerships and deep industry expertise, we deliver measurable outcomes that drive operational excellence and enhance passenger satisfaction.</p>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ================= HOW WE HELP ================= -->
-<section class="sec overview" id="help">
-  <div class="wrap" style="display:block;">
-    <div class="sec-head rv">
-      <span class="kicker">How We Help</span>
-      <h2>How we help airline companies</h2>
-      <p>Our comprehensive approach addresses the unique challenges facing the airline industry today.</p>
-    </div>
-    <div class="grid cols-2">
-      <div class="card rv">
-        <div class="row"><span class="num">/01</span><span class="tag">Enterprise Transformation</span></div>
-        <h3>Agile Operations &amp; Program Management (PMO)</h3>
-        <p>We help airlines implement agile PMO frameworks across operations and IT programs to improve delivery confidence and coordination.</p>
-        <span class="go">Learn more →</span>
+  <!-- ================= OPPORTUNITIES ================= -->
+  <section class="sec" id="opportunities">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="kicker">Industry Opportunities</span>
+        <h2>Where the biggest gains are hiding</h2>
+        <p>Key challenges in the airline industry that present opportunities for transformation and innovation.</p>
       </div>
-      <div class="card rv">
-        <div class="row"><span class="num">/02</span><span class="tag">Data Infrastructure</span></div>
-        <h3>Data Integration &amp; Decision Intelligence</h3>
-        <p>We consolidate passenger, crew, fleet, and financial data into one intelligence layer while building custom dashboards for ops teams.</p>
-        <span class="go">Learn more →</span>
-      </div>
-      <div class="card rv">
-        <div class="row"><span class="num">/03</span><span class="tag">Digital Engineering</span></div>
-        <h3>Digital Passenger Experience Transformation</h3>
-        <p>We redesign digital booking, check-in, and rebooking flows for seamless UX while integrating omnichannel communications for real-time alerts.</p>
-        <span class="go">Learn more →</span>
-      </div>
-      <div class="card rv">
-        <div class="row"><span class="num">/04</span><span class="tag">Finance &amp; Accounting</span></div>
-        <h3>Financial Resilience &amp; Fuel Cost Optimization</h3>
-        <p>We build predictive models to forecast demand, revenue, and fuel costs while automating financial workflows to improve agility.</p>
-        <span class="go">Learn more →</span>
+      <div class="grid cols-2">
+        <div class="card rv">
+          <div class="row"><span class="num">01</span><span class="tag">Enterprise Transformation</span></div>
+          <h3>Operational Disruptions and Schedule Volatility</h3>
+          <p>Flight delays and operational disruptions continue to challenge airlines globally.</p>
+        </div>
+        <div class="card rv">
+          <div class="row"><span class="num">02</span><span class="tag">Digital Engineering</span></div>
+          <h3>Legacy Systems and Siloed Digital Infrastructure</h3>
+          <p>Fragmented, decades-old systems limit agility and inflate IT maintenance costs.</p>
+        </div>
+        <div class="card rv">
+          <div class="row"><span class="num">03</span><span class="tag">Finance &amp; Accounting</span></div>
+          <h3>Mounting Cost Pressures and Financial Volatility</h3>
+          <p>Fuel costs and demand fluctuations create constant margin pressure for airlines.</p>
+        </div>
+        <div class="card rv">
+          <div class="row"><span class="num">04</span><span class="tag">Digital Products</span></div>
+          <h3>Shifting Traveler Expectations and Loyalty Decline</h3>
+          <p>Digital-native travelers demand better experiences and personalized services.</p>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ================= PACKAGED SERVICES ================= -->
-<section class="sec" id="packages">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="kicker">Packaged Services</span>
-      <h2>Ready for takeoff</h2>
-      <p>See how our Packaged Services address Airlines' most timely challenges.</p>
+  <!-- ================= HOW WE HELP ================= -->
+  <section class="sec overview" id="help">
+    <div class="wrap" style="display:block;">
+      <div class="sec-head rv">
+        <span class="kicker">How We Help</span>
+        <h2>How we help airline companies</h2>
+        <p>Our comprehensive approach addresses the unique challenges facing the airline industry today.</p>
+      </div>
+      <div class="grid cols-2">
+        <div class="card rv">
+          <div class="row"><span class="num">/01</span><span class="tag">Enterprise Transformation</span></div>
+          <h3>Agile Operations &amp; Program Management (PMO)</h3>
+          <p>We help airlines implement agile PMO frameworks across operations and IT programs to improve delivery confidence and coordination.</p>
+          <span class="go">Learn more →</span>
+        </div>
+        <div class="card rv">
+          <div class="row"><span class="num">/02</span><span class="tag">Data Infrastructure</span></div>
+          <h3>Data Integration &amp; Decision Intelligence</h3>
+          <p>We consolidate passenger, crew, fleet, and financial data into one intelligence layer while building custom dashboards for ops teams.</p>
+          <span class="go">Learn more →</span>
+        </div>
+        <div class="card rv">
+          <div class="row"><span class="num">/03</span><span class="tag">Digital Engineering</span></div>
+          <h3>Digital Passenger Experience Transformation</h3>
+          <p>We redesign digital booking, check-in, and rebooking flows for seamless UX while integrating omnichannel communications for real-time alerts.</p>
+          <span class="go">Learn more →</span>
+        </div>
+        <div class="card rv">
+          <div class="row"><span class="num">/04</span><span class="tag">Finance &amp; Accounting</span></div>
+          <h3>Financial Resilience &amp; Fuel Cost Optimization</h3>
+          <p>We build predictive models to forecast demand, revenue, and fuel costs while automating financial workflows to improve agility.</p>
+          <span class="go">Learn more →</span>
+        </div>
+      </div>
     </div>
-    <div class="grid cols-3">
-      <div class="card rv">
-        <div class="row"><span class="num">P—01</span><span class="tag">Enterprise Transformation</span></div>
-        <h3>Operational Program Control &amp; Visibility</h3>
-        <p>Improve delivery confidence and coordination across large-scale airline initiatives. Aligns operational, IT, and transformation programs under one governance model while introducing agile PMO practices to improve speed and execution consistency.</p>
-        <span class="go">Learn more →</span>
-      </div>
-      <div class="card rv">
-        <div class="row"><span class="num">P—02</span><span class="tag">Customer Experience</span></div>
-        <h3>End-to-End Passenger Experience Modernization</h3>
-        <p>Transform customer engagement from booking to baggage with digital-first journeys. Redesigns booking, mobile check-in, and in-flight experiences to increase satisfaction while enabling real-time communication and disruption management.</p>
-        <span class="go">Learn more →</span>
-      </div>
-      <div class="card rv">
-        <div class="row"><span class="num">P—03</span><span class="tag">Finance &amp; Accounting</span></div>
-        <h3>Financial Performance &amp; Cost Optimization</h3>
-        <p>Drive margin improvements with smarter forecasting, automation, and cost controls. Implements predictive models to forecast fuel, demand, and route profitability while automating financial workflows to reduce manual effort.</p>
-        <span class="go">Learn more →</span>
-      </div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- ================= LEADERSHIP ================= -->
-<section class="sec overview" id="team">
-  <div class="wrap" style="display:block;">
-    <div class="sec-head rv">
-      <span class="kicker">Leadership</span>
-      <h2>Meet our airline leadership team</h2>
-      <p>Our team of experienced specialists brings deep airline expertise and innovative thinking to every engagement.</p>
+  <!-- ================= PACKAGED SERVICES ================= -->
+  <section class="sec" id="packages">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="kicker">Packaged Services</span>
+        <h2>Ready for takeoff</h2>
+        <p>See how our Packaged Services address Airlines' most timely challenges.</p>
+      </div>
+      <div class="grid cols-3">
+        <div class="card rv">
+          <div class="row"><span class="num">P—01</span><span class="tag">Enterprise Transformation</span></div>
+          <h3>Operational Program Control &amp; Visibility</h3>
+          <p>Improve delivery confidence and coordination across large-scale airline initiatives. Aligns operational, IT, and transformation programs under one governance model while introducing agile PMO practices to improve speed and execution consistency.</p>
+          <span class="go">Learn more →</span>
+        </div>
+        <div class="card rv">
+          <div class="row"><span class="num">P—02</span><span class="tag">Customer Experience</span></div>
+          <h3>End-to-End Passenger Experience Modernization</h3>
+          <p>Transform customer engagement from booking to baggage with digital-first journeys. Redesigns booking, mobile check-in, and in-flight experiences to increase satisfaction while enabling real-time communication and disruption management.</p>
+          <span class="go">Learn more →</span>
+        </div>
+        <div class="card rv">
+          <div class="row"><span class="num">P—03</span><span class="tag">Finance &amp; Accounting</span></div>
+          <h3>Financial Performance &amp; Cost Optimization</h3>
+          <p>Drive margin improvements with smarter forecasting, automation, and cost controls. Implements predictive models to forecast fuel, demand, and route profitability while automating financial workflows to reduce manual effort.</p>
+          <span class="go">Learn more →</span>
+        </div>
+      </div>
     </div>
-    <div class="grid cols-3">
-      <div class="tm rv"><div class="av">HD</div><h3>Hunter Davis</h3><span>Director</span></div>
-      <div class="tm rv"><div class="av">BD</div><h3>Brett Dossey</h3><span>Director</span></div>
-      <div class="tm rv"><div class="av">MM</div><h3>Mathew Mitlyng</h3><span>Director of Operations</span></div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- ================= FINAL CTA ================= -->
-<section class="sec final" id="contact">
-  <div class="wrap">
-    <span class="kicker rv">Let's talk</span>
-    <h2 class="rv">Ready to Transform Your Airline Operations?</h2>
-    <p class="rv">Let's discuss how our airline expertise can help you optimize operations, enhance passenger experience, and navigate the complex challenges of modern aviation in today's rapidly evolving industry landscape.</p>
-    <div class="cta rv"><a href="mailto:hello@gotorq.com" class="btn btn--solid btn--lg">Contact us →</a></div>
-  </div>
-</section>
+  <!-- ================= LEADERSHIP ================= -->
+  <section class="sec overview" id="team">
+    <div class="wrap" style="display:block;">
+      <div class="sec-head rv">
+        <span class="kicker">Leadership</span>
+        <h2>Meet our airline leadership team</h2>
+        <p>Our team of experienced specialists brings deep airline expertise and innovative thinking to every engagement.</p>
+      </div>
+      <div class="grid cols-3">
+        <div class="tm rv"><div class="av">HD</div><h3>Hunter Davis</h3><span>Director</span></div>
+        <div class="tm rv"><div class="av">BD</div><h3>Brett Dossey</h3><span>Director</span></div>
+        <div class="tm rv"><div class="av">MM</div><h3>Mathew Mitlyng</h3><span>Director of Operations</span></div>
+      </div>
+    </div>
+  </section>
 
-<!-- ================= FOOTER ================= -->
-<footer>
-  <div class="wrap">
-    <div class="foot">
-      <div>
-        <div class="brand-blk">Torq<span style="color:#2D53F2">.</span></div>
-        <div class="addr">7500 Dallas Parkway, Suite 150<br>Plano, TX 75024</div>
+  <!-- ================= FINAL CTA ================= -->
+  <section class="sec final" id="contact">
+    <div class="wrap">
+      <span class="kicker rv">Let's talk</span>
+      <h2 class="rv">Ready to Transform Your Airline Operations?</h2>
+      <p class="rv">Let's discuss how our airline expertise can help you optimize operations, enhance passenger experience, and navigate the complex challenges of modern aviation in today's rapidly evolving industry landscape.</p>
+      <div class="cta rv"><a href="mailto:hello@gotorq.com" class="btn">Contact us →</a></div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div>
+          <div class="brand-blk">Torq<span style="color:#2D53F2">.</span></div>
+          <div class="addr">7500 Dallas Parkway, Suite 150<br>Plano, TX 75024</div>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <a href="mailto:hello@gotorq.com">hello@gotorq.com</a>
+          <a href="tel:2144996362">(214) 499-6362</a>
+          <a href="#">Instagram</a>
+          <a href="#">LinkedIn</a>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <a href="index.html#services">Services</a>
+          <a href="index.html#industries">Industries</a>
+          <a href="index.html#insights">Insights</a>
+          <a href="index.html#contact">Join Our Team</a>
+        </div>
       </div>
-      <div>
-        <h4>Contact</h4>
-        <a href="mailto:hello@gotorq.com">hello@gotorq.com</a>
-        <a href="tel:2144996362">(214) 499-6362</a>
-        <a href="#">Instagram</a>
-        <a href="#">LinkedIn</a>
-      </div>
-      <div>
-        <h4>Company</h4>
-        <a href="index.html#services">Services</a>
-        <a href="index.html#industries">Industries</a>
-        <a href="index.html#insights">Insights</a>
-        <a href="index.html#contact">Join Our Team</a>
+      <div class="foot-bot">
+        <span>© 2025 by Torq · A Sendero Company</span>
+        <div class="lk"><a href="#">Privacy Policy</a><a href="#">Cookie Policy</a></div>
       </div>
     </div>
-    <div class="foot-bot">
-      <span>© 2025 by Torq · A Sendero Company</span>
-      <div class="lk"><a href="#">Privacy Policy</a><a href="#">Cookie Policy</a></div>
-    </div>
-  </div>
-</footer>
+  </footer>
+
+</div>
 
 <script>
-  // ---- seamless clean-segment loop (crossfade before the tail-end morph) ----
-  (function(){
-    var a=document.getElementById('vidA'), b=document.getElementById('vidB');
-    var IN=0.20, OUT=9.60, FADE=0.7;          // full clean clip; crossfade only
-                                              // smooths the loop seam
-    var active=a, idle=b, swapping=false;
-    function seekIn(v){ try{ v.currentTime=IN; }catch(e){} }
-    a.addEventListener('loadedmetadata',function(){ seekIn(a); });
-    b.addEventListener('loadedmetadata',function(){ seekIn(b); });
-    function kick(v){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
-    kick(a);
-    function frame(){
-      if(!swapping && active.currentTime >= OUT-FADE){
-        swapping=true;
-        seekIn(idle); kick(idle);
-        idle.style.opacity=1; active.style.opacity=0;
-        var out=active; active=idle; idle=out;
-        setTimeout(function(){ out.pause(); seekIn(out); swapping=false; }, FADE*1000+60);
-      }
-      requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
-  })();
-
-  // mobile menu toggle
+  // mobile menu toggle (useState equivalent)
   (function(){
     var open=false, burger=document.getElementById('burger'), menu=document.getElementById('mobileMenu'),
         im=document.getElementById('icon-menu'), ix=document.getElementById('icon-x');
@@ -417,11 +385,6 @@
     burger.addEventListener('click',function(){open=!open;render();});
     menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){open=false;render();});});
   })();
-
-  // sticky nav background after scroll
-  var hdr=document.getElementById('hdr');
-  function onScroll(){hdr.classList.toggle('solid',window.scrollY>40);}
-  onScroll(); addEventListener('scroll',onScroll,{passive:true});
 
   // scroll reveal
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.14});
