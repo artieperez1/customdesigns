@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="description" content="Six homepage redesigns for John Paine.">
+<meta name="description" content="Seven redesigns for John Paine.">
 <meta property="og:title" content="John Paine redesigns">
-<meta property="og:description" content="Six homepage redesigns for John Paine.">
+<meta property="og:description" content="Seven redesigns for John Paine.">
 <meta property="og:url" content="https://artieperez1.github.io/customdesigns/john-paine/">
-<meta property="og:image" content="https://artieperez1.github.io/customdesigns/john-paine/shots/lift.jpg">
+<meta property="og:image" content="https://artieperez1.github.io/customdesigns/john-paine/shots/flux.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/Favicon.svg" type="image/svg+xml">
 <title>John Paine redesigns</title>
@@ -24,12 +24,13 @@ a:focus-visible{outline:4px solid #B4FFD0;outline-offset:6px}
 img{display:block;width:100%;aspect-ratio:1440/900;object-fit:cover;object-position:top;border-radius:inherit;transition:border-radius .5s cubic-bezier(.42,0,.2,1)}
 a:hover img{border-radius:clamp(70px,11vw,180px)}
 h2{font:700 clamp(34px,3.6vw,56px)/1 BC,sans-serif;text-transform:uppercase;margin:20px 0 4px;padding-left:clamp(12px,1.6vw,28px)}p{margin:0;max-width:52ch;padding-left:clamp(12px,1.6vw,28px)}
-.big{grid-column:span 2}a:not(.big) h2{font-size:clamp(28px,2.4vw,38px)}a:not(.big) p{font-size:15px}@media(max-width:900px){a{grid-column:span 2}}@media(max-width:640px){main{grid-template-columns:minmax(0,1fr)}a,.big{grid-column:auto}}@media(prefers-reduced-motion:reduce){img{transition:none}}
+.big{grid-column:span 2}.hero{grid-column:1/-1}.hero img{aspect-ratio:2/1}a:not(.big,.hero) h2{font-size:clamp(28px,2.4vw,38px)}a:not(.big,.hero) p{font-size:15px}@media(max-width:900px){a,.hero{grid-column:span 2}}@media(max-width:640px){main{grid-template-columns:minmax(0,1fr)}a,.big,.hero{grid-column:auto}.hero img{aspect-ratio:1440/900}}@media(prefers-reduced-motion:reduce){img{transition:none}}
 </style>
 </head>
 <body>
-<h1>John Paine, six ways</h1>
+<h1>John Paine, seven ways</h1>
 <main>
+<a class="hero" href="flux/"><img src="shots/flux.jpg" alt="Flux homepage: a glass knot bending the letters of the name John Paine and casting rainbow light"><h2>Flux</h2><p>Lift, taken further. Grab the glass and throw it, then click any project to fly through the ring.</p></a>
 <a class="big" href="lift/"><img src="shots/lift.jpg" alt="Lift homepage: a glossy rainbow knot woven through the name John Paine"><h2>Lift</h2><p>The full site, every page. One living form weaves through the type and changes shape as you go.</p></a>
 <a class="big" href="aura.html"><img src="shots/aura.jpg" alt="Aura homepage: the same colorful knot glowing on deep violet"><h2>Aura</h2><p>The same living form at night, larger and glowing, with a bolder layout.</p></a>
 <a href="orbit.html"><img src="shots/orbit.jpg" alt="Orbit homepage: the name set inside a glowing ring"><h2>Orbit</h2><p>The ring clip, completed into a full circle. Circles run the whole page.</p></a>
