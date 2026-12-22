@@ -89,17 +89,17 @@ let from=null,arrive=1;const box0={x:0,y:0,z:0};try{const s=JSON.parse(sessionSt
 const hue=+(document.body.dataset.hue||0),tint=+(document.body.dataset.tint||0);
 let stages=[];const scan=()=>{stages=$$('[data-shape]')};
 let cur=null;
-const size=()=>{W=innerWidth;H=back.cv.clientHeight||innerHeight;dpr=Math.min(devicePixelRatio||1,cap);for(const o of[back,front])if(o){o.cv.width=W*dpr;o.cv.height=H*dpr;o.g.viewport(0,0,o.cv.width,o.cv.height)}wash.width=Math.ceil(W/3);wash.height=Math.ceil(H/3);wg.viewport(0,0,wash.width,wash.height);draw(0)};
+const size=()=>{const nw=innerWidth,nh=back.cv.clientHeight||innerHeight;if(nw===W&&nh===H&&back.cap===cap)return;W=nw;H=nh;back.cap=cap;dpr=Math.min(devicePixelRatio||1,cap);for(const o of[back,front])if(o){o.cv.width=W*dpr;o.cv.height=H*dpr;o.g.viewport(0,0,o.cv.width,o.cv.height)}wash.width=Math.ceil(W/3);wash.height=Math.ceil(H/3);wg.viewport(0,0,wash.width,wash.height);draw(0)};
 const live=new Map;
 const draw=dt=>{const w=[0,0,0,0,0,0,0];let x=0,y=0,z=0,f=0,sum=0,th=0,near=9,top=0;const A=[];
- for(const el of stages){if(!el.offsetParent&&getComputedStyle(el).position!=='fixed')continue;const r=el.getBoundingClientRect();if(!r.width)continue;const i=NAMES.indexOf(el.dataset.shape),cx=r.left+r.width/2,cy=r.top+r.height/2,away=Math.abs(cy-H/2)/H,a=Math.exp(-away*8.5);near=Math.min(near,away);
+ for(const el of stages){if(!el.offsetParent&&getComputedStyle(el).position!=='fixed')continue;const r=el.getBoundingClientRect();if(!r.width)continue;const i=NAMES.indexOf(el.dataset.shape),cx=r.left+r.width/2,cy=r.top+r.height/2,away=Math.abs(cy-H/2)/H,a=Math.exp(-away*11);near=Math.min(near,Math.max(0,Math.abs(cy-H/2)-r.height/2)/H);
   let m=live.get(el);if(!m){m=[0,0,0,0,0,0,0];m[i]=1;live.set(el,m)}const e=dt?1-Math.exp(-dt*4.2):1;for(let j=0;j<7;j++)m[j]+=((j===i)-m[j])*e;
   let ex=0,ta=0,fr=0;for(let j=0;j<7;j++){ex+=m[j]*EXT[j];ta+=m[j]*TALL[j];fr+=m[j]*FREE[j]}
   const want=Math.min(r.width/2/ex,r.height/2/ta);m.z=m.z&&dt&&m.w===W?m.z+(want-m.z)*e:want;m.w=W;
   A.push([a,m,cx,cy,m.z,fr*(+el.dataset.free||1),'thread'in el.dataset?m[0]+m[6]:0]);sum+=a}
  if(!A.length)return;for(const[a,m,cx,cy,sz,fr,t0]of A){const q=a/sum;top=Math.max(top,q);th+=q*t0;x+=q*cx;y+=q*cy;z+=q*sz;f+=q*fr;for(let j=0;j<7;j++)w[j]+=q*m[j]}
  /* between far-apart stages it retreats, so it never drifts across copy */
- const far=Math.min(1,Math.max(0,(near-.6)/.32));z*=1-far*far*(3-2*far);const pure=Math.min(1,Math.max(0,(top-.72)/.24));
+ const far=Math.min(1,Math.max(0,(near-.2)/.28));z*=1-far*far*(3-2*far);const mix=Math.min(1,Math.max(0,(.97-top)/.3));const fade=1-mix*mix*(3-2*mix);{const m=A.find(q=>q[0]/sum===top);if(m){const k=1-fade;x+=(m[2]-x)*k;y+=(m[3]-y)*k;z+=(m[4]*(1-far*far*(3-2*far))-z)*k}}const pure=Math.min(1,Math.max(0,(top-.72)/.24));
  if(from){arrive=Math.min(1,arrive+dt/1.25);const e=1-Math.pow(1-arrive,3);x=box0.x+(x-box0.x)*e;y=box0.y+(y-box0.y)*e;z=box0.z+(z-box0.z)*e;for(let j=0;j<7;j++)w[j]=from.w[j]+(w[j]-from.w[j])*e;if(arrive>=1)from=null}
  cur={x:x/W,y:y/H,z:z/Math.min(W,H),w};
  grow=Math.min(1,grow+dt/1.9);const ge=1-Math.pow(1-grow,3);
@@ -108,10 +108,10 @@ const draw=dt=>{const w=[0,0,0,0,0,0,0];let x=0,y=0,z=0,f=0,sum=0,th=0,near=9,to
  ox+=((mx-.5)*2-ox)*.06;oy+=((my-.5)*2-oy)*.06;hot+=((hx>0?1:0)*.9-hot)*.08;
  const ax=(.42*Math.sin(T*.33)-.25+oy*.7)*f+oy*.1,ay=(.62*Math.sin(T*.27)+ox*.9)*f+ox*.1,az=(.5*Math.sin(T*.16)+spin)*f;
  const a=Math.cos(ax),sx=Math.sin(ax),e=Math.cos(ay),E=Math.sin(ay),c=Math.cos(az),Z=Math.sin(az),rot=[e*c,sx*E*c+a*Z,-a*E*c+sx*Z,-e*Z,-sx*E*Z+a*c,a*E*Z+sx*c,E,-sx*e,a*e];
- const on=z>14&&y+z*3>0&&y-z*3<H,weave=w[2]+w[4]+w[5]+th;
+ const on=z>14&&fade>.004&&y+z*3>0&&y-z*3<H,weave=w[2]+w[4]+w[5]+th;
  for(const o of[back,front]){if(!o)continue;const g=o.g,u=o.u,fr=o===front;if(fr&&(!on||weave<.03||pure<.01)){if(frontOn){g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);frontOn=false}continue}if(fr)frontOn=true;
   g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);if(!on)continue;
-  g.uniform1fv(u.w,w);g.uniform1f(u.T,T);g.uniform1f(u.grow,ge);g.uniform1f(u.pulse,pulse);g.uniform1f(u.hot,hot);g.uniform1f(u.hue,hue);g.uniform1f(u.prog,prog>=.995?1.05:prog);g.uniform1f(u.gauge,w[1]*S.gauge);g.uniform1f(u.side,S.side*(w[3]+w[5]));g.uniform1f(u.cut,cut);g.uniform1f(u.dir,dir);g.uniform1f(u.turns,S.turns);g.uniform1f(u.wire,wire);g.uniform1f(u.front,fr?1:0);g.uniform1f(u.alpha,fr?Math.min(1,weave*1.6)*pure:1);
+  g.uniform1fv(u.w,w);g.uniform1f(u.T,T);g.uniform1f(u.grow,ge);g.uniform1f(u.pulse,pulse);g.uniform1f(u.hot,hot);g.uniform1f(u.hue,hue);g.uniform1f(u.prog,prog>=.995?1.05:prog);g.uniform1f(u.gauge,w[1]*S.gauge);g.uniform1f(u.side,S.side*(w[3]+w[5]));g.uniform1f(u.cut,cut);g.uniform1f(u.dir,dir);g.uniform1f(u.turns,S.turns);g.uniform1f(u.wire,wire);g.uniform1f(u.front,fr?1:0);g.uniform1f(u.alpha,fr?Math.min(1,weave*1.6)*pure*fade:fade);
   g.uniform2f(u.mouse,(mx*W-x)/z,(y-my*H)/z);g.uniformMatrix3fv(u.rot,false,rot);g.uniform2f(u.pos,x/W*2-1,1-y/H*2);g.uniform2f(u.size,z/W*2,z/H*2);
   g.depthMask(false);g.disable(g.DEPTH_TEST);g.uniform1f(u.glow,1);if(!fr)for(const k of[2.5,1.75]){g.uniform1f(u.fat,k);g.drawElements(g.TRIANGLES,ib.length,g.UNSIGNED_SHORT,0)}
   g.depthMask(true);g.enable(g.DEPTH_TEST);g.uniform1f(u.fat,1);g.uniform1f(u.glow,0);g.drawElements(g.TRIANGLES,ib.length,g.UNSIGNED_SHORT,0)}

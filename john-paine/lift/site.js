@@ -11,6 +11,9 @@ const nav=$('.nav'),menu=$('#menu'),list=$('#menu-list');
 const setMenu=o=>{list.classList.toggle('open',o);menu.setAttribute('aria-expanded',o);menu.textContent=o?'Close ×':'Menu ＋'};
 menu.onclick=()=>setMenu(!list.classList.contains('open'));list.onclick=e=>e.target.closest('a')&&setMenu(false);
 nav.onkeydown=e=>{if(e.key==='Escape'){setMenu(false);menu.focus()}};
+/* small screens: the bar steps aside while reading down, returns on the way up */
+let lastY=scrollY;addEventListener('scroll',()=>{const y=scrollY,d=y-lastY;if(Math.abs(d)<8)return;lastY=y;nav.classList.toggle('away',d>0&&y>160&&!list.classList.contains('open')&&!nav.querySelector(':focus-visible'))},{passive:true});
+nav.addEventListener('focusin',()=>nav.classList.remove('away'));
 nav.addEventListener('focusout',e=>{if(!nav.contains(e.relatedTarget))setMenu(false)});
 
 /* motion preference */
