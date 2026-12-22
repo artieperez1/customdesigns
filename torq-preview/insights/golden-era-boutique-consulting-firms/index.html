@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,"><title>Design preview</title><style>
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:#050c2c;color:#fff;font:17px/1.5 system-ui,-apple-system,sans-serif;padding:24px;box-sizing:border-box}
+form{width:100%;max-width:380px}h1{font-size:2rem;line-height:1.1;letter-spacing:-.03em;margin:0 0 10px}p{color:#d3def8;margin:0 0 26px}label{display:block;font-weight:600;margin-bottom:7px}
+input{width:100%;box-sizing:border-box;min-height:52px;padding:0 16px;border-radius:7px;border:1px solid #8a97c4;background:#fff;color:#0a1540;font-size:1rem}input:focus,button:focus-visible{outline:3px solid #43a8ff;outline-offset:2px}
+button{margin-top:14px;min-height:52px;padding:0 26px;border:0;border-radius:7px;background:#2d53f2;color:#fff;font:600 1rem system-ui,sans-serif;cursor:pointer}button:disabled{opacity:.7;cursor:wait}#e{color:#ffb4bf;margin:12px 0 0}#e:empty{display:none}
+</style></head><body><form><h1>Website design preview</h1><p>A redesign concept for internal review. This isn't the live site.</p><label for="pw">Preview password</label><input id="pw" type="password" autocomplete="off" required autofocus aria-describedby="e"><p id="e" role="alert"></p><button>Open preview</button><noscript><p>Turn on JavaScript to open this preview.</p></noscript></form><script>
+const BASE='/customdesigns/torq-preview',SALT='8e2adffe4ef5e4223d2d22957c784283',ITER=600000,$=s=>document.querySelector(s),say=(t,bad)=>{$('#e').textContent=t;$('#pw').setAttribute('aria-invalid',!!bad)};
+const bytes=h=>Uint8Array.from(h.match(/../g),x=>parseInt(x,16));
+const store=(mode,fn)=>new Promise((ok,no)=>{const r=indexedDB.open('torq-preview',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onerror=()=>no(r.error);r.onsuccess=()=>{const t=r.result.transaction('k',mode),q=fn(t.objectStore('k'));t.oncomplete=()=>{r.result.close();ok(q.result)};t.onerror=()=>no(t.error)}});
+async function worker(){const r=await navigator.serviceWorker.register(BASE+'/sw.js',{scope:BASE+'/',updateViaCache:'none'});const w=r.installing||r.waiting||r.active;if(w.state!=='activated')await new Promise(ok=>w.addEventListener('statechange',()=>w.state==='activated'&&ok()))}
+const check=async key=>{const b=await(await fetch(BASE+'/data/manifest.bin',{cache:'no-cache'})).arrayBuffer();await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12))};
+const supported='serviceWorker'in navigator&&'indexedDB'in window&&'DecompressionStream'in window&&window.isSecureContext;
+if(!supported)say('This browser window can\'t open the preview. Use a regular (not private) window in an up-to-date Chrome, Edge, Safari or Firefox.',true);
+else(async()=>{const k=await store('readonly',s=>s.get(SALT)).catch(()=>0);if(!k||sessionStorage.tp)return;await check(k);await worker();sessionStorage.tp=1;location.reload()})().catch(()=>{});
+$('form').addEventListener('submit',async e=>{e.preventDefault();if(!supported)return;const b=$('button');b.disabled=true;say('');let key;
+try{const m=await crypto.subtle.importKey('raw',new TextEncoder().encode($('#pw').value.trim()),'PBKDF2',false,['deriveKey']);key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:bytes(SALT),iterations:ITER},m,{name:'AES-GCM',length:256},false,['decrypt']);await check(key)}
+catch(x){b.disabled=false;say(x.name==='OperationError'?'That password didn\'t match. Check it and try again.':'The preview didn\'t load. Check your connection and try again.',true);return}
+try{await store('readwrite',s=>s.put(key,SALT));await worker();location.reload()}catch(x){b.disabled=false;say('This browser is blocking storage. Try a regular (not private) window.',true)}});
+</script></body></html>
