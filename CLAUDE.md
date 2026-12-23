@@ -45,3 +45,13 @@ Don't build it in this repo. Wherever it is built, all 20 of these must be handl
 | Unicode username clone | Normalize (NFKC, then case-fold) before saving and before the unique check |
 
 Also required: permission checks on the server for every record, parameterized queries, `HttpOnly`, `Secure` and `SameSite` cookies, rate limits on login and forms, HTTPS only, secrets in the host's secret store, and MFA on every admin account.
+
+<!-- ship-secure:start -->
+## Security
+
+Use the `ship-secure` skill (`.claude/skills/ship-secure/SKILL.md`) on every task that adds or changes code here. Before calling work done, run:
+
+`python3 .claude/skills/ship-secure/scripts/security_scan.py . --deps`
+
+Fix every HIGH finding. Never commit keys or `.env` files.
+<!-- ship-secure:end -->
