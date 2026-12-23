@@ -100,7 +100,7 @@ function build(el) {
 
 /* ---------- router ---------- */
 function show() {
-  const [a, b] = location.hash.slice(1).split('/'); const same = a === view && live; view = TABS.some(t => t[0] === a) ? a : 'today'; mk = MARKETS[b] ? b : 'uk'; const y = scrollY;
+  const [a, b] = location.hash.slice(1).split('/'); const same = a === view && live; view = TABS.some(t => t[0] === a) ? a : 'today'; mk = Object.hasOwn(MARKETS, b) ? b : 'uk'; const y = scrollY;
   cleanup.forEach(f => f()); cleanup = []; bar(); const el = $('#view'); el.replaceChildren();
   document.documentElement.lang = 'en';
   if (view === 'today') today(el); else if (view === 'build') build(el);

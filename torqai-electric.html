@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DCqPE6h6U6yaaCZtmoAsIZRpSr5+VmP7A7WPc+c7gfc=' 'sha256-MPhmAbb+UyXiZ4EgbUChjaQg83+66Zv0rJO1GVkbVCo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; media-src 'self'; connect-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TorqAI — Electric (V2)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -159,12 +161,12 @@
       <a href="torq-redesign.html#about">About</a>
     </nav>
     <a href="torq-redesign.html#contact" class="navcta">Book a consult →</a>
-    <button class="burger" aria-label="Menu" onclick="document.getElementById('mnav').classList.add('open')"><span></span><span></span><span></span></button>
+    <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </header>
 
 <div class="mnav" id="mnav">
-  <button class="x" aria-label="Close" onclick="document.getElementById('mnav').classList.remove('open')">×</button>
+  <button class="x" aria-label="Close">×</button>
   <a href="torq-redesign.html#services">Services</a>
   <a href="torqai.html">TorqAI</a>
   <a href="torq-redesign.html#industries">Industries</a>
@@ -340,6 +342,10 @@
     b.addEventListener('pointerleave',()=>b.style.transform='');
   });
 })();
+</script>
+<script>
+document.querySelector('.burger').addEventListener('click',()=>document.getElementById('mnav').classList.add('open'));
+document.querySelector('#mnav .x').addEventListener('click',()=>document.getElementById('mnav').classList.remove('open'));
 </script>
 </body>
 </html>

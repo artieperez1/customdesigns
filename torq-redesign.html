@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uY0CJD/RkQdt6w7B5j7ZxyNsJcQfQffEFLme/ho5ASo=' 'sha256-u1tlyIPBVvx3f5xS2bbk5euVppNNTqq9IPXAwGUrxdU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; media-src 'self'; connect-src 'self'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>Torq — AI-Native Consulting</title>
@@ -279,18 +280,18 @@
       <a href="#ai" data-sec="ai">About</a>
     </nav>
     <a href="#contact" class="navcta mag">Book a consult →</a>
-    <button class="burger" aria-label="Menu" onclick="document.getElementById('mnav').classList.add('open')"><span></span><span></span><span></span></button>
+    <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </header>
 
 <div class="mnav" id="mnav">
-  <button class="x" aria-label="Close" onclick="document.getElementById('mnav').classList.remove('open')">×</button>
-  <a href="#services" onclick="closeM()">Services</a>
+  <button class="x" aria-label="Close">×</button>
+  <a href="#services" data-close>Services</a>
   <a href="torqai.html">TorqAI</a>
-  <a href="#industries" onclick="closeM()">Industries</a>
-  <a href="#insights" onclick="closeM()">Insights</a>
-  <a href="#about" onclick="closeM()">About</a>
-  <a href="#contact" onclick="closeM()">Book a consult</a>
+  <a href="#industries" data-close>Industries</a>
+  <a href="#insights" data-close>Insights</a>
+  <a href="#about" data-close>About</a>
+  <a href="#contact" data-close>Book a consult</a>
 </div>
 
 <!-- ================= HERO ================= -->
@@ -355,7 +356,7 @@
         <div class="top"><span class="kick">Product Strategy</span><span class="num">/01</span></div>
         <h3>Digital Products</h3>
         <p>Turn ideas into market-ready products, now with AI at the core. We guide every stage of the lifecycle — from concept and prioritization to launch — and design where intelligent features create real leverage.</p>
-        <button class="more-btn" aria-expanded="false" onclick="toggleSvc(this)">Learn more <span class="ic">›</span></button>
+        <button class="more-btn" aria-expanded="false">Learn more <span class="ic">›</span></button>
         <div class="svc-detail">
           <div class="lbl">What's included</div>
           <ul>
@@ -371,7 +372,7 @@
         <div class="top"><span class="kick">Software Development</span><span class="num">/02</span></div>
         <h3>Digital Engineering</h3>
         <p>Robust, scalable systems built by an expert team. Custom development, cloud architecture, and agile delivery — engineered to put AI models and data pipelines into production, not just proofs of concept.</p>
-        <button class="more-btn" aria-expanded="false" onclick="toggleSvc(this)">Learn more <span class="ic">›</span></button>
+        <button class="more-btn" aria-expanded="false">Learn more <span class="ic">›</span></button>
         <div class="svc-detail">
           <div class="lbl">What's included</div>
           <ul>
@@ -387,7 +388,7 @@
         <div class="top"><span class="kick">Business Intelligence</span><span class="num">/03</span></div>
         <h3>Data &amp; Analytics</h3>
         <p>Unlock the power of your data. Advanced analytics, machine learning, and BI that turn raw signal into decisions — driving measurable growth and operational efficiency across the organization.</p>
-        <button class="more-btn" aria-expanded="false" onclick="toggleSvc(this)">Learn more <span class="ic">›</span></button>
+        <button class="more-btn" aria-expanded="false">Learn more <span class="ic">›</span></button>
         <div class="svc-detail">
           <div class="lbl">What's included</div>
           <ul>
@@ -403,7 +404,7 @@
         <div class="top"><span class="kick">Strategic Change</span><span class="num">/04</span></div>
         <h3>Enterprise Transformation</h3>
         <p>Navigate complex change with confidence. From program management to process optimization, we help you adopt AI responsibly and reach sustainable, enterprise-wide transformation that sticks.</p>
-        <button class="more-btn" aria-expanded="false" onclick="toggleSvc(this)">Learn more <span class="ic">›</span></button>
+        <button class="more-btn" aria-expanded="false">Learn more <span class="ic">›</span></button>
         <div class="svc-detail">
           <div class="lbl">What's included</div>
           <ul>
@@ -579,6 +580,12 @@
   }
 
   window.addEventListener('load',()=>{const v=document.querySelector('.hero video');if(v)v.play().catch(()=>{});});
+</script>
+<script>
+document.querySelector('.burger').addEventListener('click',()=>document.getElementById('mnav').classList.add('open'));
+document.querySelector('#mnav .x').addEventListener('click',()=>document.getElementById('mnav').classList.remove('open'));
+document.querySelectorAll('#mnav [data-close]').forEach(a=>a.addEventListener('click',closeM));
+document.querySelectorAll('.more-btn').forEach(b=>b.addEventListener('click',()=>toggleSvc(b)));
 </script>
 </body>
 </html>
